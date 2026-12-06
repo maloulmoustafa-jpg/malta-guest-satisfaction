@@ -1,0 +1,4 @@
+category,levels,level counts,natural order,encoding used,alternative tested
+room_type,4,"Entire home/apt (12,596), Private room (3,000), Shared room (149), Hotel room (75)","arguable, by privacy",one hot,ordinal
+property_type_grouped,5,"Apartment (11,709), House or villa (3,126), Guesthouse or B&B (567), Hotel or hostel (331), Other (87)",none,one hot,none
+region_grouped,16,"Other (4,150), Sliema (2,076), San Pawl il-Bahar (1,604), San Giljan (1,459), Gzira (1,309), Valletta (1,079), Mellieha (945), Marsascala (499), Msida (445), Swieqi (426), Zebbug (Ghawdex) (391), Xaghra (357), San Gwann (288), Bormla (281), Floriana (262), Pieta (249)",none,one hot,none

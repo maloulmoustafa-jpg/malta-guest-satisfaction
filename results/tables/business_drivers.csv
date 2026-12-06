@@ -1,0 +1,18 @@
+driver,group,listings,median rating,share below 4.5
+Superhost,no,9145,4.71,0.20612356478950247
+Superhost,yes,6332,4.89,0.022109917877447885
+Host listings,1,3532,4.88,0.050396375990939976
+Host listings,2 to 5,4614,4.85,0.076506285218899
+Host listings,6 to 20,3496,4.78,0.14931350114416475
+Host listings,21 to 100,2712,4.71,0.21497050147492625
+Host listings,over 100,1466,4.63,0.29740791268758526
+Unhappy English reviews,at least one,4221,4.67,0.25610045013030086
+Unhappy English reviews,none,11599,4.85,0.08543839986205708
+Amenities,fewest quarter,3973,4.75,0.17065190032720867
+Amenities,second,3973,4.77,0.15706015605336018
+Amenities,third,3956,4.8,0.1306875631951466
+Amenities,most quarter,3918,4.875,0.06457376212353241
+Room type,Entire home/apt,12596,4.8,0.1303588440774849
+Room type,Hotel room,75,4.81,0.14666666666666667
+Room type,Private room,3000,4.81,0.128
+Room type,Shared room,149,4.78,0.2348993288590604

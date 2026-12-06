@@ -1,0 +1,121 @@
+model,variant,fold,rmse
+Ridge,main choice,0,0.17546371382191073
+Ridge,main choice,1,0.19820132915612051
+Ridge,main choice,2,0.17920449974566996
+Ridge,main choice,3,0.17628188835299938
+Ridge,main choice,4,0.1977547061601172
+Ridge,main choice,5,0.18390671655807234
+Ridge,main choice,6,0.18093751784279696
+Ridge,main choice,7,0.18675008653827654
+Ridge,main choice,8,0.18910354997116094
+Ridge,main choice,9,0.18794813377107333
+Ridge,main choice,10,0.18374677614911658
+Ridge,main choice,11,0.1890431856820105
+Ridge,main choice,12,0.18213199901211666
+Ridge,main choice,13,0.1874262690253658
+Ridge,main choice,14,0.18662030621930403
+Ridge,mean imputation,0,0.17550871500517534
+Ridge,mean imputation,1,0.19816022971623398
+Ridge,mean imputation,2,0.17915227875807782
+Ridge,mean imputation,3,0.17620082540916143
+Ridge,mean imputation,4,0.1978699046167871
+Ridge,mean imputation,5,0.18378030592368683
+Ridge,mean imputation,6,0.18094088353937213
+Ridge,mean imputation,7,0.1867838810991014
+Ridge,mean imputation,8,0.18908382988445493
+Ridge,mean imputation,9,0.18806300074602808
+Ridge,mean imputation,10,0.1838903491710236
+Ridge,mean imputation,11,0.18890401049756803
+Ridge,mean imputation,12,0.18224484450596115
+Ridge,mean imputation,13,0.18728440250317638
+Ridge,mean imputation,14,0.18665715861016602
+Ridge,median plus missing flags,0,0.17553595325039478
+Ridge,median plus missing flags,1,0.19821967293649298
+Ridge,median plus missing flags,2,0.17916008461866156
+Ridge,median plus missing flags,3,0.17621200490366715
+Ridge,median plus missing flags,4,0.19787991255841314
+Ridge,median plus missing flags,5,0.1838316357913695
+Ridge,median plus missing flags,6,0.18100240526682007
+Ridge,median plus missing flags,7,0.1867826760274778
+Ridge,median plus missing flags,8,0.18908592306713662
+Ridge,median plus missing flags,9,0.18816193540631207
+Ridge,median plus missing flags,10,0.18366623738592322
+Ridge,median plus missing flags,11,0.1889931127115605
+Ridge,median plus missing flags,12,0.18222288214006402
+Ridge,median plus missing flags,13,0.18750224299771476
+Ridge,median plus missing flags,14,0.1865872472611118
+Ridge,ordinal room type,0,0.175387880457876
+Ridge,ordinal room type,1,0.19817648703321072
+Ridge,ordinal room type,2,0.1792272640770011
+Ridge,ordinal room type,3,0.17634913542262062
+Ridge,ordinal room type,4,0.1977470110755742
+Ridge,ordinal room type,5,0.18395923983613288
+Ridge,ordinal room type,6,0.18102129403267264
+Ridge,ordinal room type,7,0.18665486398685383
+Ridge,ordinal room type,8,0.18899880710934616
+Ridge,ordinal room type,9,0.18791251422098934
+Ridge,ordinal room type,10,0.18390904369587927
+Ridge,ordinal room type,11,0.18896872561102554
+Ridge,ordinal room type,12,0.1820480018819681
+Ridge,ordinal room type,13,0.18738466856035757
+Ridge,ordinal room type,14,0.18660298042701942
+XGBoost,main choice,0,0.1728198151186818
+XGBoost,main choice,1,0.19215842512874054
+XGBoost,main choice,2,0.1746609521628439
+XGBoost,main choice,3,0.17081986062455404
+XGBoost,main choice,4,0.19465950032212564
+XGBoost,main choice,5,0.17892682842911167
+XGBoost,main choice,6,0.17747890302460076
+XGBoost,main choice,7,0.18309924323987517
+XGBoost,main choice,8,0.1862826015231396
+XGBoost,main choice,9,0.18397454167101032
+XGBoost,main choice,10,0.17970261612044908
+XGBoost,main choice,11,0.1860774063545825
+XGBoost,main choice,12,0.17964363284870696
+XGBoost,main choice,13,0.18473191971901035
+XGBoost,main choice,14,0.1785834906338949
+XGBoost,mean imputation,0,0.17256824135792942
+XGBoost,mean imputation,1,0.19206260773748002
+XGBoost,mean imputation,2,0.1749613948632663
+XGBoost,mean imputation,3,0.17043168637495512
+XGBoost,mean imputation,4,0.1948236175524565
+XGBoost,mean imputation,5,0.1789070076071712
+XGBoost,mean imputation,6,0.17697472853093119
+XGBoost,mean imputation,7,0.1831771820907583
+XGBoost,mean imputation,8,0.18630280688061102
+XGBoost,mean imputation,9,0.18372481667416074
+XGBoost,mean imputation,10,0.1792333542968417
+XGBoost,mean imputation,11,0.18600491457342724
+XGBoost,mean imputation,12,0.1795698556573683
+XGBoost,mean imputation,13,0.18429612284527802
+XGBoost,mean imputation,14,0.178400278081417
+XGBoost,median plus missing flags,0,0.17216537136348883
+XGBoost,median plus missing flags,1,0.19204863102215916
+XGBoost,median plus missing flags,2,0.1746233141306934
+XGBoost,median plus missing flags,3,0.17040630933679887
+XGBoost,median plus missing flags,4,0.19481222009802357
+XGBoost,median plus missing flags,5,0.17861416595467344
+XGBoost,median plus missing flags,6,0.177049373949548
+XGBoost,median plus missing flags,7,0.18301186728396013
+XGBoost,median plus missing flags,8,0.1860361470348144
+XGBoost,median plus missing flags,9,0.18433471977454172
+XGBoost,median plus missing flags,10,0.17892682972227242
+XGBoost,median plus missing flags,11,0.18681010262392725
+XGBoost,median plus missing flags,12,0.18043006254877192
+XGBoost,median plus missing flags,13,0.18434418241464928
+XGBoost,median plus missing flags,14,0.17800848628734012
+XGBoost,ordinal room type,0,0.17271108017527723
+XGBoost,ordinal room type,1,0.19186304541360535
+XGBoost,ordinal room type,2,0.17471747944026145
+XGBoost,ordinal room type,3,0.17074609175665206
+XGBoost,ordinal room type,4,0.19532180118955086
+XGBoost,ordinal room type,5,0.17971366078629797
+XGBoost,ordinal room type,6,0.1777608112347419
+XGBoost,ordinal room type,7,0.1835478058498737
+XGBoost,ordinal room type,8,0.1861716829918424
+XGBoost,ordinal room type,9,0.1837068388481755
+XGBoost,ordinal room type,10,0.17838980553466016
+XGBoost,ordinal room type,11,0.18631258422148794
+XGBoost,ordinal room type,12,0.18055675982513858
+XGBoost,ordinal room type,13,0.18437816290127726
+XGBoost,ordinal room type,14,0.17808100951552264

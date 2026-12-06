@@ -1,0 +1,29 @@
+,xgboost
+sentiment_mean + sentiment_std,0.08077401
+host_is_superhost_bin,0.04789532
+calculated_host_listings_count,0.03041607
+price_capped,0.014056309
+amenities_count,0.013007966
+sentiment_neg_share,0.011948454
+host_tenure_years,0.010654546
+accommodates + bathrooms_num + bedrooms + beds,0.00965438
+latitude + longitude,0.0093366
+amen_dishwasher,0.00852876
+region_grouped,0.007003142
+property_type_grouped,0.004168244
+amen_parking,0.0033569948
+minimum_nights_capped,0.002781551
+room_type,0.002663186
+amen_pool,0.0025318223
+amen_air_conditioning,0.002185062
+amen_elevator,0.002171354
+amen_kitchen,0.0021574898
+amen_self_checkin,0.0019558219
+amen_workspace,0.0017531862
+amen_washer,0.0014818994
+amen_balcony,0.00091480854
+amen_sea_view,0.0008299265
+host_identity_verified,0.000399193
+amen_wifi,0.00039715393
+bathroom_shared,0.0002640918
+host_has_profile_pic,0.00016614822

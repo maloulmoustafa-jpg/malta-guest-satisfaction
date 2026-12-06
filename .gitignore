@@ -1,0 +1,23 @@
+# Raw Inside Airbnb files hold reviewer names and review text, so they are not published.
+# Download them from insideairbnb.com as the README explains.
+data/raw/*
+!data/raw/README.txt
+
+# The original labelling sheet holds 200 full reviews. The shared copy without
+# review text (vader_labels_without_review_text.xlsx) is published instead.
+Maloul_2515705_VADER_Validation_Labelling.xlsx
+*DO_NOT_SUBMIT*
+*_DO_NOT_OPEN_*
+
+# Recreated by notebook 08
+models/*.joblib
+models/*.json
+
+# Python and Jupyter clutter
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini

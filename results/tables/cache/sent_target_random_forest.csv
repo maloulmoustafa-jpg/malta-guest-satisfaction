@@ -1,0 +1,6 @@
+feature_set,model,weighted,repeat,fold,n_train,n_test,params,rmse,mae,r2,mae_below 4.5,n_below 4.5,mae_4.5 to 4.75,n_4.5 to 4.75,mae_4.75 and above,n_4.75 and above
+attributes,random_forest,False,0,0,12647,3173,"{'model__min_samples_leaf': 10, 'model__max_features': 'sqrt', 'model__max_depth': 24}",0.11130683727167597,0.07382466892882043,0.25562825015714175,0.07307254225284984,3170,,0,,0
+attributes,random_forest,False,0,1,12695,3125,"{'model__min_samples_leaf': 5, 'model__max_features': 0.3, 'model__max_depth': 24}",0.11314796268919293,0.07447039345220112,0.20711470287175404,0.0736175488604332,3122,,0,,0
+attributes,random_forest,False,0,2,12669,3151,"{'model__min_samples_leaf': 10, 'model__max_features': 0.3, 'model__max_depth': 16}",0.10785465781999702,0.07042817106054584,0.2108193270573594,0.06910747372577064,3146,,0,,0
+attributes,random_forest,False,0,3,12639,3181,"{'model__min_samples_leaf': 5, 'model__max_features': 'sqrt', 'model__max_depth': None}",0.11242755438525012,0.07259442701217579,0.22855433119544555,0.07140464360361896,3177,,0,,0
+attributes,random_forest,False,0,4,12630,3190,"{'model__min_samples_leaf': 10, 'model__max_features': 0.5, 'model__max_depth': None}",0.10832893348199749,0.07090298875200716,0.2598654573528818,0.06969595224711288,3186,,0,,0

@@ -1,0 +1,10 @@
+,share_missing
+price_capped,0.042
+host_is_superhost_bin,0.022
+beds,0.006
+bedrooms,0.0
+bathrooms_num,0.0
+bathroom_shared,0.0
+host_tenure_years,0.0
+host_has_profile_pic,0.0
+host_identity_verified,0.0

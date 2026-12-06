@@ -1,0 +1,7 @@
+test,rmse,r2
+"contemporaneous, grouped CV (notebook 05)",0.1810295125440483,0.48210826293563536
+"out of time, all 2026 listings",0.16886283272948774,0.5513531443233293
+"out of time, new 2026 listings",0.2416026306794868,0.4047879199757244
+"prospective, combined 2025 features, no lag",0.158270512333429,0.4703404180611289
+"prospective, carry 2025 rating forward",0.09452978619864488,0.8090147835487159
+"prospective, 2025 rating plus combined features (best)",0.08704752089792711,0.8383154912515541

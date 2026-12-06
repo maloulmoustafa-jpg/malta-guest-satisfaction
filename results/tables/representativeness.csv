@@ -1,0 +1,12 @@
+feature,test,statistic,p,effect,size,reading,modelled,excluded
+locality (top 15 and Other),chi squared,508.0754778269002,1.1059326046582375e-98,Cramer's V,0.15138103707396544,small,,"largest gap in share, Swieqi"
+room type,chi squared,247.30220491446065,2.507888225289483e-53,Cramer's V,0.10561396643192067,small,,"largest gap in share, Entire home/apt"
+property type,chi squared,266.9005607529348,1.4853928745791971e-56,Cramer's V,0.10971906604685433,small,,"largest gap in share, House or villa"
+superhost,chi squared,1160.6868953996038,9.121012591491207e-253,Cramer's V,0.2288046780257442,small,,"largest gap in share, not superhost"
+snapshot,chi squared,18.577096047062717,1.6316926553697663e-05,Cramer's V,0.02894651418033925,negligible,,"largest gap in share, 2025-09"
+overall rating,Mann Whitney U,45540370.5,5.301883075294377e-28,rank biserial r,-0.09347880352119109,negligible,median 4.80,median 5.00
+price per night (euro),Mann Whitney U,45917593.0,0.8177263745895909,rank biserial r,-0.0020209916936495542,negligible,median 120.38,median 123.80
+guests,Mann Whitney U,50923647.5,0.1016460506184289,rank biserial r,0.013680067902941406,negligible,median 4.00,median 4.00
+host listings,Mann Whitney U,41084515.5,4.124883296074731e-101,rank biserial r,-0.182176522964121,small,median 5.00,median 10.00
+amenities,Mann Whitney U,64353958.5,1.3936785282193237e-235,rank biserial r,0.2810222406417975,small,median 39.00,median 33.00
+reviews in total,Mann Whitney U,98302184.0,0.0,rank biserial r,0.9567915780606138,large,median 25.00,median 2.00

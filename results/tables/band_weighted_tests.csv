@@ -1,0 +1,7 @@
+a,b,metric,gain,t,p,significant
+combined_weighted / ridge,combined / ridge,rmse,-0.016862057651316136,-9.851020214872007,0.0005956140687713638,False
+combined_weighted / ridge,combined / ridge,mae_below 4.5,0.06525718129838778,18.41017038688567,5.121835244797771e-05,True
+combined_weighted / random_forest,combined / random_forest,rmse,-0.004145405236477639,-2.3691106306438616,0.07689539994041646,False
+combined_weighted / random_forest,combined / random_forest,mae_below 4.5,0.03421126241736489,12.288496474380825,0.0002518965582444521,True
+combined_weighted / xgboost,combined / xgboost,rmse,-0.003635288656189528,-2.9090164558787315,0.0437211850806324,False
+combined_weighted / xgboost,combined / xgboost,mae_below 4.5,0.029715194376821786,3.4087105403085824,0.027059469908354145,True

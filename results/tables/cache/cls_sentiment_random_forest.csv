@@ -1,0 +1,6 @@
+feature_set,model,weighted,repeat,fold,n_train,n_test,params,threshold,share_high,accuracy,f1,roc_auc
+sentiment,random_forest,False,0,0,12647,3173,"{'model__min_samples_leaf': 10, 'model__max_features': 0.5, 'model__max_depth': 8}",4.8,0.48881184998424204,0.7122596911440278,0.7186440677966102,0.798888748438818
+sentiment,random_forest,False,0,1,12695,3125,"{'model__min_samples_leaf': 1, 'model__max_features': 'sqrt', 'model__max_depth': 8}",4.81,0.45856,0.71296,0.6974704890387858,0.7882152207589098
+sentiment,random_forest,False,0,2,12669,3151,"{'model__min_samples_leaf': 20, 'model__max_features': 0.3, 'model__max_depth': 8}",4.8,0.5055537924468423,0.7023167248492542,0.7213309566250743,0.7774703512720527
+sentiment,random_forest,False,0,3,12639,3181,"{'model__min_samples_leaf': 20, 'model__max_features': 'sqrt', 'model__max_depth': 8}",4.8,0.49701351776171016,0.6994655768626218,0.7074663402692778,0.7847740749525618
+sentiment,random_forest,False,0,4,12630,3190,"{'model__min_samples_leaf': 2, 'model__max_features': 0.3, 'model__max_depth': 8}",4.8,0.5175548589341693,0.7341692789968652,0.7387553912507702,0.8172202721173574

@@ -1,0 +1,18 @@
+pandas==3.0.5
+numpy==2.5.3
+scikit-learn==1.9.1
+xgboost==3.4.1
+shap==0.54.1
+scipy==1.18.1
+matplotlib==3.11.2
+joblib==1.6.0
+pyarrow==26.0.0
+vaderSentiment==3.3.2
+openpyxl==3.1.5   # reads the VADER labelling sheet in notebook 03b
+langid==1.1.6
+nbformat==5.11.1
+nbconvert==7.17.2
+ipykernel==7.4.0
+pytest==9.2.0
+psutil   # machine details in notebook 07e (any recent version)
+jupyterlab   # to open and run the notebooks (any recent version)

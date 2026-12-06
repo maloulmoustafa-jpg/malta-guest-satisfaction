@@ -1,0 +1,26 @@
+family,comparison,rmse gain,p,90% low,90% high,equivalence p,reading
+preparation choice,"Ridge, mean imputation against main choice",-2.627986575169198e-07,0.996224279036222,-9.63462607809552e-05,9.582066346592136e-05,2.2769078935421967e-25,equivalent within the margin
+preparation choice,"Ridge, median plus missing flags against main choice",-2.1549887800563032e-05,0.6612586116907002,-0.00010634055946032734,6.324078385920126e-05,4.077116727159228e-26,equivalent within the margin
+preparation choice,"Ridge, ordinal room type against main choice",1.1517371838931645e-05,0.7927325610467149,-6.422224302062783e-05,8.725698669849111e-05,8.280994740020431e-27,equivalent within the margin
+preparation choice,"XGBoost, mean imputation against main choice",0.0001454081198183,0.2989344724151928,-9.20041529527961e-05,0.0003828203925893961,8.70842793585586e-20,equivalent within the margin
+preparation choice,"XGBoost, median plus missing flags against main choice",0.0001331968917109,0.6226199081573598,-0.0003329841070101228,0.0005993778904319229,1.0327991724149293e-15,equivalent within the margin
+preparation choice,"XGBoost, ordinal room type against main choice",-2.392551753584993e-05,0.9414399788687056,-0.0005873733852551403,0.0005395223501834404,1.2219952903105237e-14,equivalent within the margin
+tuning,ridge tuned against default,6.329855584735015e-05,0.4976450101174758,-9.681911086883242e-05,0.00022341622256353272,3.1529155789146816e-22,equivalent within the margin
+tuning,random_forest tuned against default,0.0030074002845195,0.0483442559373635,0.0005583422026232809,0.005456458366415719,9.218263179381025e-05,"better, but by less than the margin"
+tuning,xgboost tuned against default,0.0085822995658031,2.0089067523618705e-07,0.00697356053046189,0.010191038601144311,0.07146664019000548,inconclusive
+extension,"Average of both, complaint themes against Random Forest, main settings",0.008314420806855,7.525346502779094e-09,0.007114536140288755,0.009514305473421247,0.013381824602168515,"better, but by less than the margin"
+extension,"XGBoost, complaint themes against XGBoost, main settings",0.0082281467079663,2.6782866091395877e-08,0.006916531447381122,0.00953976196855148,0.01605671499554378,"better, but by less than the margin"
+extension,"Random Forest, complaint themes against Random Forest, main settings",0.0066082021675307,3.885199643559329e-09,0.00570210743884603,0.0075142968962153694,6.014118808861962e-06,"better, but by less than the margin"
+extension,"Average of both, main settings against Random Forest, main settings",0.0008887915918963,0.0148924188790771,0.0003246885178655307,0.0014528946659270693,4.3387257764722304e-14,"better, but by less than the margin"
+extension,"Random Forest, 500 unlimited trees against Random Forest, main settings",0.0004396590909978,0.0550015760600696,6.974385779283442e-05,0.0008095743242027656,6.440266996958464e-17,"better, but by less than the margin"
+extension,"XGBoost, extra sentiment against XGBoost, main settings",0.0006458737649158,0.1664882132118909,-0.00013353684476497766,0.0014252843745965777,2.535357230534403e-12,equivalent within the margin
+extension,"Random Forest, extra sentiment against Random Forest, main settings",-0.000373208335858,0.5550904714133311,-0.0014603566808360437,0.0007139400091200438,1.5173231837485795e-10,equivalent within the margin
+forward test,lag only against carry forward,0.0043487853697137,0.0022653633291858,0.0022921808798642106,0.006405389859563189,0.00013111453573672253,"better, but by less than the margin"
+forward test,ridge | lag + combined against carry forward,0.0064648030868089,0.00185071484567,0.0034892462038899727,0.009440359969727828,0.02754209108662878,"better, but by less than the margin"
+forward test,random_forest | lag + combined against carry forward,0.0065830190313083,1.476419281265414e-05,0.004790560855463787,0.008375477207152815,0.002346220980453255,"better, but by less than the margin"
+forward test,xgboost | lag + combined against carry forward,0.0074822653007177,0.0001375275991226,0.004942146704623242,0.010022383896812159,0.05137199913418068,inconclusive
+forward test,ridge | lag + combined against lag only,0.0021160177170952,0.0082152965759867,0.0009043773089332924,0.0033276581252571075,8.420184027370933e-09,"better, but by less than the margin"
+forward test,random_forest | lag + combined against lag only,0.0022342336615946,0.0495732602534365,0.0004033990080644725,0.004065068315124727,1.5045675503249854e-06,"better, but by less than the margin"
+forward test,xgboost | lag + combined against lag only,0.0031334799310039,0.020524268297929,0.0010198926502130818,0.005247067211794718,2.6384639530933226e-05,"better, but by less than the margin"
+forward test,random_forest | lag + sentiment against carry forward,-9.732788598302752e-05,0.9665800756768743,-0.004116327372708441,0.003921671600742385,0.00033961345947937886,equivalent within the margin
+forward test,random_forest | lag + attributes against carry forward,0.006283996704604166,8.109853974191571e-07,0.004960944022906666,0.007607049386301665,0.00010733751537508344,"better, but by less than the margin"

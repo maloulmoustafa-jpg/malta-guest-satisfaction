@@ -1,0 +1,12 @@
+,2025-09,2026-09
+host_since,0.0,1.0
+host_response_time,0.087,1.0
+host_response_rate,0.087,1.0
+host_acceptance_rate,0.062,1.0
+instant_bookable,0.0,1.0
+host_is_superhost,0.047,0.0
+bedrooms,0.004,0.0
+beds,0.003,0.011
+bathrooms_text,0.001,0.001
+price,0.0,0.085
+review_scores_rating,0.157,0.127

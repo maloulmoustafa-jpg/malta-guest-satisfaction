@@ -1,0 +1,87 @@
+column,type,role,distinct values,share missing
+accommodates,count (whole numbers),model input source,16,0.0
+amenities,list or JSON,model input source,23549,0.0
+availability_30,count (whole numbers),"excluded, recorded after stays",31,0.0
+availability_365,count (whole numbers),"excluded, recorded after stays",366,0.0
+availability_60,count (whole numbers),"excluded, recorded after stays",61,0.0
+availability_90,count (whole numbers),"excluded, recorded after stays",91,0.0
+availability_eoy,count (whole numbers),"excluded, recorded after stays",102,0.0
+bathrooms,continuous number,"not used, duplicate, technical or not set by the host",27,0.5134360721753272
+bathrooms_text,number stored as text,model input source,48,0.0006195307054905908
+bedrooms,count (whole numbers),model input source,17,0.002052195461937582
+beds,count (whole numbers),model input source,30,0.007202044451328119
+calculated_host_listings_count,count (whole numbers),model input source,76,0.0
+calculated_host_listings_count_entire_homes,count (whole numbers),"not used, duplicate, technical or not set by the host",75,0.0
+calculated_host_listings_count_private_rooms,count (whole numbers),"not used, duplicate, technical or not set by the host",37,0.0
+calculated_host_listings_count_shared_rooms,count (whole numbers),"not used, duplicate, technical or not set by the host",17,0.0
+calendar_last_scraped,date,"not used, duplicate, technical or not set by the host",5,0.0
+calendar_updated,empty,"excluded, empty",0,1.0
+estimated_occupancy_l365d,count (whole numbers),"excluded, recorded after stays",89,0.0
+estimated_revenue_l365d,count (whole numbers),"excluded, recorded after stays",6272,0.043986680089831955
+first_review,date,"excluded, recorded after stays",3161,0.14152404553550685
+has_availability,binary (t or f),"not used, duplicate, technical or not set by the host",1,0.001703709440099125
+host_acceptance_rate,number stored as text,"excluded, empty in 2026",90,0.5436381940679935
+host_has_profile_pic,binary (t or f),model input source,2,0.00011616200727948579
+host_id,identifier,"not used, duplicate, technical or not set by the host",5022,0.0
+host_identity_verified,binary (t or f),model input source,2,0.00011616200727948579
+host_is_superhost,binary (t or f),model input source,2,0.022767753426779214
+host_listings_count,count (whole numbers),"not used, duplicate, technical or not set by the host",114,0.00011616200727948579
+host_neighbourhood,nominal category,"not used, duplicate, technical or not set by the host",63,0.9538836831100441
+host_profile_id,identifier,"not used, duplicate, technical or not set by the host",4196,0.4867188105010455
+host_response_rate,number stored as text,"excluded, empty in 2026",53,0.5554092774723147
+host_response_time,ordinal category,"excluded, empty in 2026",4,0.5554092774723147
+host_since,date,"excluded, empty in 2026",2676,0.513397351506234
+host_total_listings_count,count (whole numbers),"not used, duplicate, technical or not set by the host",100,0.513397351506234
+host_verifications,list or JSON,"not used, duplicate, technical or not set by the host",6,0.513397351506234
+hosts_time_as_host_months,count (whole numbers),"not used, duplicate, technical or not set by the host",12,0.4867188105010455
+hosts_time_as_host_years,count (whole numbers),"not used, duplicate, technical or not set by the host",16,0.4867188105010455
+hosts_time_as_user_months,count (whole numbers),model input source,12,0.4867188105010455
+hosts_time_as_user_years,count (whole numbers),model input source,17,0.4867188105010455
+id,identifier,"not used, duplicate, technical or not set by the host",16730,0.0
+instant_bookable,binary (t or f),"excluded, empty in 2026",2,0.5132811894989545
+last_review,date,"excluded, recorded after stays",1454,0.14152404553550685
+last_scraped,date,"not used, duplicate, technical or not set by the host",5,0.0
+last_searched,date,"not used, duplicate, technical or not set by the host",3,0.04712305428637807
+latitude,continuous number,model input source,13320,0.0
+license,empty,"excluded, empty",0,1.0
+longitude,continuous number,model input source,13769,0.0
+maximum_maximum_nights,count (whole numbers),"not used, duplicate, technical or not set by the host",128,0.0003097653527452954
+maximum_minimum_nights,count (whole numbers),"not used, duplicate, technical or not set by the host",62,0.0003097653527452954
+maximum_nights,count (whole numbers),"not used, duplicate, technical or not set by the host",139,0.0
+maximum_nights_avg_ntm,continuous number,"not used, duplicate, technical or not set by the host",1781,0.0
+minimum_maximum_nights,count (whole numbers),"not used, duplicate, technical or not set by the host",131,0.0003097653527452954
+minimum_minimum_nights,count (whole numbers),"not used, duplicate, technical or not set by the host",45,0.0003097653527452954
+minimum_nights,count (whole numbers),model input source,44,0.0
+minimum_nights_avg_ntm,continuous number,"not used, duplicate, technical or not set by the host",225,0.0
+neighbourhood,nominal category,"not used, duplicate, technical or not set by the host",367,0.7819639123364052
+number_of_reviews,count (whole numbers),"excluded, recorded after stays",400,0.0
+number_of_reviews_l30d,count (whole numbers),"excluded, recorded after stays",15,0.0
+number_of_reviews_ltm,count (whole numbers),"excluded, recorded after stays",97,0.0
+number_of_reviews_ly,count (whole numbers),"excluded, recorded after stays",92,0.0
+price,number stored as text,model input source,3690,0.043986680089831955
+price_quote_checkin_date,date,"not used, duplicate, technical or not set by the host",271,0.5195152172229536
+price_quote_checkout_date,date,"not used, duplicate, technical or not set by the host",293,0.5195152172229536
+price_quote_price_per_night,continuous number,"not used, duplicate, technical or not set by the host",3547,0.5304731665763185
+price_quote_raw,list or JSON,"not used, duplicate, technical or not set by the host",11479,0.5195152172229536
+price_quote_total_price,continuous number,"not used, duplicate, technical or not set by the host",3044,0.5304731665763185
+property_type,nominal category,model input source,66,0.0
+region_id,identifier,"not used, duplicate, technical or not set by the host",67,0.0
+region_name,nominal category,"not used, duplicate, technical or not set by the host",67,0.0
+region_parent_id,empty,"excluded, empty",0,1.0
+region_parent_name,empty,"excluded, empty",0,1.0
+region_parent_parent_id,empty,"excluded, empty",0,1.0
+region_parent_parent_name,empty,"excluded, empty",0,1.0
+requires_license,empty,"excluded, empty",0,1.0
+review_scores_accuracy,continuous number,"excluded, category score given with the rating",148,0.14152404553550685
+review_scores_checkin,continuous number,"excluded, category score given with the rating",138,0.14152404553550685
+review_scores_cleanliness,continuous number,"excluded, category score given with the rating",181,0.14152404553550685
+review_scores_communication,continuous number,"excluded, category score given with the rating",144,0.14152404553550685
+review_scores_location,continuous number,"excluded, category score given with the rating",142,0.14152404553550685
+review_scores_rating,continuous number,target,154,0.14152404553550685
+review_scores_value,continuous number,"excluded, category score given with the rating",167,0.14152404553550685
+reviews_per_month,continuous number,"excluded, recorded after stays",581,0.14152404553550685
+room_type,nominal category,model input source,4,0.0
+scrape_id,identifier,"not used, duplicate, technical or not set by the host",2,0.0
+snapshot,nominal category,"not used, duplicate, technical or not set by the host",2,0.0
+snapshot_date,date,"not used, duplicate, technical or not set by the host",2,0.0
+source,nominal category,"not used, duplicate, technical or not set by the host",2,0.4661581352125765

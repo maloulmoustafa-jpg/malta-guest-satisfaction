@@ -1,0 +1,17 @@
+notebook,main work,minutes,basis
+00_project_setup,records versions and settings,1.0,timed in full run
+01_data_ingestion,reads both snapshots and review files,1.0,timed in full run
+02_cleaning_and_eda,"cleaning, charts and tests",1.0,timed in full run
+03_sentiment_vader,"language check and VADER on 468,136 reviews",15.0,timed in full run
+04_feature_sets,preparation choice tests over 15 folds,3.0,timed in full run
+05_modelling_and_ablation,9 models x 15 folds x 20 tuning settings,115.0,timed in full run
+05b_all_metrics,refits every fold for the full metric set,10.0,timed in full run
+06_shap_and_stability,SHAP for the best model in each year,58.3,measured
+06b_model_agreement,SHAP on a full Random Forest,210.0,timed in full run
+07_robustness,classification and sentiment target checks,75.0,timed in full run
+07b_robustness_checks,"no superhost, ten reviews, band weights",75.0,timed in full run
+07c_improvement_tests,seven variants and complaint counting,5.6,measured
+07d_temporal_evaluation,out of time and prospective tests,2.1,timed in full run
+07e_sample_and_multiple_tests,this notebook,1.0,timed in full run
+08_artefact,"final model, cold start fallback and 15 automated tests",5.2,measured
+09_research_conclusions,reads saved results,1.0,timed in full run

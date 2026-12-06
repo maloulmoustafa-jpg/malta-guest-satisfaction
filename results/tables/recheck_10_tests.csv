@@ -1,0 +1,4 @@
+hypothesis,a,b,metric,gain,t,p,significant
+H2 at 10 reviews,combined / ridge,attributes / ridge,rmse,0.026239011730912608,14.302976539196957,0.00013881095477868977,True
+H2 at 10 reviews,combined / random_forest,attributes / random_forest,rmse,0.01616861412669462,7.80818915753483,0.0014517533527408492,True
+H2 at 10 reviews,combined / xgboost,attributes / xgboost,rmse,0.01766855030645187,10.189672275079134,0.000522549456179448,True

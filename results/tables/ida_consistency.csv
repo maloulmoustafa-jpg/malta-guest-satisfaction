@@ -1,0 +1,8 @@
+,2025-09,2026-09
+first review after last review,0,0
+last review after the scrape,0,0
+review rows dated after the scrape,0,0
+host joined after first review,70,0
+bedrooms more than guests,86,58
+beds more than twice guests,114,63
+review count matches review file,100.0%,100.0%

@@ -1,0 +1,63 @@
+family,comparison,metric,gain,p,p (Holm),practically important,significant after Holm
+robustness,no_superhost_attributes / ridge against attributes / baseline,rmse,0.0182248486292608,1.9982952400477425e-05,0.0003197272384076388,yes,True
+robustness,no_superhost_attributes / random_forest against attributes / baseline,rmse,0.0402737847874873,5.781915123271819e-06,0.00010407447221889274,yes,True
+robustness,no_superhost_attributes / xgboost against attributes / baseline,rmse,0.0384847768072932,9.139409222817872e-06,0.00015536995678790382,yes,True
+robustness,no_superhost_combined / ridge against no_superhost_attributes / ridge,rmse,0.042167206846398,0.0002546758296381,0.00227559192817,yes,True
+robustness,no_superhost_combined / random_forest against no_superhost_attributes / random_forest,rmse,0.0262961464601662,0.0001089469507483,0.0016342042612245001,yes,True
+robustness,no_superhost_combined / xgboost against no_superhost_attributes / xgboost,rmse,0.027560496590157,0.0004666080854193,0.00227559192817,yes,True
+robustness,combined / ridge against attributes / ridge,rmse,0.0262390117309126,0.0001388109547786,0.0017445792968006,yes,True
+robustness,combined / random_forest against attributes / random_forest,rmse,0.0161686141266946,0.0014517533527408,0.00227559192817,yes,True
+robustness,combined / xgboost against attributes / xgboost,rmse,0.0176685503064518,0.0005225494561794,0.00227559192817,yes,True
+robustness,attributes / ridge against attributes / baseline,accuracy,0.2024796199308876,0.00020687199347,0.00227559192817,not on star scale,True
+robustness,attributes / random_forest against attributes / baseline,accuracy,0.2314546407037677,0.000224148091906,0.00227559192817,not on star scale,True
+robustness,attributes / xgboost against attributes / baseline,accuracy,0.2349931095156979,0.0002297500254481,0.00227559192817,not on star scale,True
+robustness,combined / ridge against attributes / ridge,roc_auc,0.0660077093504739,0.0001159634305287,0.0016342042612245001,not on star scale,True
+robustness,combined / random_forest against attributes / random_forest,roc_auc,0.0416646558901672,0.0003167376938818,0.00227559192817,not on star scale,True
+robustness,combined / xgboost against attributes / xgboost,roc_auc,0.043142331485245,0.0001341984074462,0.0017445792968006,not on star scale,True
+robustness,"attributes / ridge against attributes / baseline, sentiment target",rmse (sentiment units),0.0110859069165542,0.0003991690505942,0.00227559192817,not on star scale,True
+robustness,"attributes / random_forest against attributes / baseline, sentiment target",rmse (sentiment units),0.0157127123918315,0.000258005074579,0.00227559192817,not on star scale,True
+robustness,"attributes / xgboost against attributes / baseline, sentiment target",rmse (sentiment units),0.015375565560321,0.0004356286528624,0.00227559192817,not on star scale,True
+extensions,ridge tuned against ridge default,rmse,6.329855584735015e-05,0.4976450101174758,0.9952900202349516,no,False
+extensions,random_forest tuned against random_forest default,rmse,0.0030074002845195,0.0483442559373635,0.3060482955644268,no,False
+extensions,xgboost tuned against xgboost default,rmse,0.0085822995658031,2.0089067523618705e-07,2.6115787780704316e-06,no,True
+extensions,"Average of both, complaint themes against Random Forest, main settings",rmse,0.008314420806855,7.525346502779094e-09,1.1288019754168641e-07,no,True
+extensions,"XGBoost, complaint themes against XGBoost, main settings",rmse,0.0082281467079663,2.6782866091395877e-08,3.7496012527954225e-07,no,True
+extensions,"Random Forest, complaint themes against Random Forest, main settings",rmse,0.0066082021675307,3.885199643559329e-09,6.216319429694926e-08,no,True
+extensions,"Average of both, main settings against Random Forest, main settings",rmse,0.0008887915918963,0.0148924188790771,0.1340317699116939,no,False
+extensions,"Random Forest, 500 unlimited trees against Random Forest, main settings",rmse,0.0004396590909978,0.0550015760600696,0.3060482955644268,no,False
+extensions,"XGBoost, extra sentiment against XGBoost, main settings",rmse,0.0006458737649158,0.1664882132118909,0.49946463963567267,no,False
+extensions,"Random Forest, extra sentiment against Random Forest, main settings",rmse,-0.000373208335858,0.5550904714133311,0.9952900202349516,no,False
+extensions,combined_weighted / ridge against combined / ridge,rmse,-0.0168620576513161,0.0005956140687713,0.005956140687713,no,False
+extensions,combined_weighted / ridge against combined / ridge,mae_below 4.5,0.0652571812983877,5.121835244797771e-05,0.0006146202293757325,not on star scale,True
+extensions,combined_weighted / random_forest against combined / random_forest,rmse,-0.0041454052364776,0.0768953999404164,0.3075815997616656,no,False
+extensions,combined_weighted / random_forest against combined / random_forest,mae_below 4.5,0.0342112624173648,0.0002518965582444,0.0027708621406884004,not on star scale,True
+extensions,combined_weighted / xgboost against combined / xgboost,rmse,-0.0036352886561895,0.0437211850806324,0.3060482955644268,no,False
+extensions,combined_weighted / xgboost against combined / xgboost,mae_below 4.5,0.0297151943768217,0.0270594699083541,0.2164757592668328,not on star scale,False
+temporal (07d),ridge | combined against ridge | attributes,rmse,0.0225030405282774,2.004872398741194e-09,4.611206517104746e-08,yes,True
+temporal (07d),ridge | combined against ridge | sentiment,rmse,0.0137957550596878,1.4869488886924524e-08,3.271287555123395e-07,yes,True
+temporal (07d),random_forest | combined against random_forest | attributes,rmse,0.0128277117997279,1.7421504073729651e-06,3.658515855483227e-05,yes,True
+temporal (07d),random_forest | combined against random_forest | sentiment,rmse,0.0301606603831141,5.416495423431431e-11,1.3541238558578576e-09,yes,True
+temporal (07d),xgboost | combined against xgboost | attributes,rmse,0.0142569272686688,2.2707949796534585e-05,0.0004314510461341571,yes,True
+temporal (07d),xgboost | combined against xgboost | sentiment,rmse,0.0255260111536108,4.946030928403098e-10,1.1870474228167434e-08,yes,True
+temporal (07d),ridge | attributes against mean,rmse,0.0290661975721627,3.958394276843168e-11,1.0291825119792238e-09,yes,True
+temporal (07d),random_forest | attributes against mean,rmse,0.0465220417180311,1.254388104543041e-13,3.512286692720515e-12,yes,True
+temporal (07d),xgboost | attributes against mean,rmse,0.0460404781241841,3.4160326649043586e-12,9.223288195241769e-11,yes,True
+temporal (07d),lag only against carry forward,rmse,0.0043487853697137,0.0022653633291858,0.017,no,True
+temporal (07d),ridge | lag + combined against carry forward,rmse,0.0064648030868089,0.00185071484567,0.017,no,True
+temporal (07d),random_forest | lag + combined against carry forward,rmse,0.0065830190313083,1.476419281265414e-05,0.0002952838562530828,no,True
+temporal (07d),xgboost | lag + combined against carry forward,rmse,0.0074822653007177,0.0001375275991226,0.0024754967842068,no,True
+temporal (07d),ridge | lag + combined against lag only,rmse,0.0021160177170952,0.0082152965759867,0.0246458897279601,no,True
+temporal (07d),random_forest | lag + combined against lag only,rmse,0.0022342336615946,0.0495732602534365,0.0495732602534365,no,True
+temporal (07d),xgboost | lag + combined against lag only,rmse,0.0031334799310039,0.020524268297929,0.041048536595858,no,True
+temporal (07d),"combined / ridge against attributes / ridge, all 2026 listings",rmse,0.0361181203567518,0.001,0.017,yes,True
+temporal (07d),"combined / ridge against attributes / ridge, new listings",rmse,0.0461344145791884,0.001,0.017,yes,True
+temporal (07d),"combined / ridge against sentiment / ridge, all 2026 listings",rmse,0.012579528324914,0.001,0.017,yes,True
+temporal (07d),"combined / ridge against sentiment / ridge, new listings",rmse,0.0116258417967019,0.001,0.017,yes,True
+temporal (07d),"combined / random_forest against attributes / random_forest, all 2026 listings",rmse,0.0269865564285917,0.001,0.017,yes,True
+temporal (07d),"combined / random_forest against attributes / random_forest, new listings",rmse,0.038235049473024,0.001,0.017,yes,True
+temporal (07d),"combined / random_forest against sentiment / random_forest, all 2026 listings",rmse,0.025619890136202,0.001,0.017,yes,True
+temporal (07d),"combined / random_forest against sentiment / random_forest, new listings",rmse,0.0230728664498072,0.001,0.017,yes,True
+temporal (07d),"combined / xgboost against attributes / xgboost, all 2026 listings",rmse,0.0320260404175627,0.001,0.017,yes,True
+temporal (07d),"combined / xgboost against attributes / xgboost, new listings",rmse,0.0392961353802244,0.001,0.017,yes,True
+temporal (07d),"combined / xgboost against sentiment / xgboost, all 2026 listings",rmse,0.0207781648836447,0.001,0.017,yes,True
+temporal (07d),"combined / xgboost against sentiment / xgboost, new listings",rmse,0.0145006338375455,0.001,0.017,yes,True

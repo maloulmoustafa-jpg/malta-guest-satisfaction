@@ -1,0 +1,10 @@
+hypothesis,a,b,metric,gain,t,p,significant,p (Holm),significant after Holm,practically important,verdict
+H1,attributes / ridge,attributes / baseline,rmse,0.0289072263720773,36.209032387920495,3.092528587837274e-15,True,2.1647700114860917e-14,True,True,supported
+H2,combined / ridge,attributes / ridge,rmse,0.0371259185986911,15.31522154831241,3.86398420863168e-10,True,1.93199210431584e-09,True,True,supported
+H2 (vs sentiment),combined / ridge,sentiment / ridge,rmse,0.0120150660576315,16.778753172211957,1.1456335528539721e-10,True,6.873801317123833e-10,True,True,supported
+H1,attributes / random_forest,attributes / baseline,rmse,0.0456368018232153,57.67559712662652,4.766112276462631e-18,True,4.289501048816368e-17,True,True,supported
+H2,combined / random_forest,attributes / random_forest,rmse,0.024965718202335,12.657374650443458,4.702995086208313e-09,True,9.405990172416625e-09,True,True,supported
+H2 (vs sentiment),combined / random_forest,sentiment / random_forest,rmse,0.0165338720956545,12.500376370844624,5.526818316267622e-09,True,9.405990172416625e-09,True,True,supported
+H1,attributes / xgboost,attributes / baseline,rmse,0.044011045513404,49.1954740038704,4.37151587681092e-17,True,3.497212701448736e-16,True,True,supported
+H2,combined / xgboost,attributes / xgboost,rmse,0.0262848653505208,13.160503789360217,2.835370290789498e-09,True,8.506110872368494e-09,True,True,supported
+H2 (vs sentiment),combined / xgboost,sentiment / xgboost,rmse,0.0165562460860715,14.368577731698688,8.978276644514955e-10,True,3.591310657805982e-09,True,True,supported

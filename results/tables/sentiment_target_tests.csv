@@ -1,0 +1,4 @@
+a,b,metric,gain,t,p,significant
+attributes / ridge,attributes / baseline,rmse,0.01108590691655422,10.921329675158564,0.0003991690505942254,True
+attributes / random_forest,attributes / baseline,rmse,0.01571271239183154,12.21348653491532,0.0002580050745790703,True
+attributes / xgboost,attributes / baseline,rmse,0.015375565560321058,10.678629428886875,0.000435628652862465,True

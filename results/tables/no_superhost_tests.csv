@@ -1,0 +1,7 @@
+hypothesis,a,b,metric,gain,t,p,significant
+H1 without superhost,no_superhost_attributes / ridge,attributes / baseline,rmse,0.01822484862926088,23.337187751312783,1.9982952400477425e-05,True
+H1 without superhost,no_superhost_attributes / random_forest,attributes / baseline,rmse,0.040273784787487395,31.86459088857877,5.781915123271819e-06,True
+H1 without superhost,no_superhost_attributes / xgboost,attributes / baseline,rmse,0.03848477680729325,28.406215464740214,9.139409222817872e-06,True
+H2 without superhost,no_superhost_combined / ridge,no_superhost_attributes / ridge,rmse,0.042167206846398,12.254090681234375,0.00025467582963813743,True
+H2 without superhost,no_superhost_combined / random_forest,no_superhost_attributes / random_forest,rmse,0.02629614646016624,15.210059814999708,0.00010894695074838132,True
+H2 without superhost,no_superhost_combined / xgboost,no_superhost_attributes / xgboost,rmse,0.027560496590157024,10.491452161111493,0.00046660808541931824,True

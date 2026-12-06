@@ -1,0 +1,10 @@
+feature,type,share missing,mean,median,skew,mean minus median in sd,share outliers,choice,reason
+price_capped,continuous,0.0420353982300885,148.61668096337843,120.38,3.246181951252098,0.24475393139389554,0.06024414384691521,median,"skewed or many outliers, mean would be pulled by extremes"
+bedrooms,count,0.0003792667509481669,1.8412798785885924,2.0,2.407979363370308,-0.1432766587409219,0.060515998482357405,median,"skewed or many outliers, mean would be pulled by extremes"
+beds,count,0.0060050568900126425,2.7778060413354533,2.0,3.456855363897688,0.3647087633184977,0.01875993640699523,median,"skewed or many outliers, mean would be pulled by extremes"
+bathrooms_num,continuous,0.0003160556257901391,1.6263357571925388,1.0,3.354402102656103,0.6211996819066905,0.04464116345241859,median,"skewed or many outliers, mean would be pulled by extremes"
+bathroom_shared,binary,0.0003160556257901391,0.07145115396775213,0.0,3.32754030617203,0.277388540449853,0.0,median (= mode),"yes or no flag, fills with the most common answer"
+host_is_superhost_bin,binary,0.02168141592920354,0.40912321509336436,0.0,0.3696642260898476,0.8320790114721148,0.0,median (= mode),"yes or no flag, fills with the most common answer"
+host_identity_verified,binary,0.00018963337547408344,0.9943731428210154,1.0,-13.218349360697767,-0.07522193897514398,0.0,median (= mode),"yes or no flag, fills with the most common answer"
+host_has_profile_pic,binary,0.00018963337547408344,0.9781880255421382,1.0,-6.547417441785146,-0.14932158459947148,0.0,median (= mode),"yes or no flag, fills with the most common answer"
+host_tenure_years,continuous,0.00018963337547408344,7.518084850698896,7.731690622861054,0.007752868046269313,-0.054962138635605284,0.0,median (mean almost equal),"roughly symmetric, mean and median nearly the same"

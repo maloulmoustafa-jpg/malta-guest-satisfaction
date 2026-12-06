@@ -1,0 +1,6 @@
+feature_set,model,weighted,repeat,fold,n_train,n_test,params,threshold,share_high,accuracy,f1,roc_auc
+attributes,baseline,False,0,0,12647,3173,{},4.8,0.48881184998424204,0.5111881500157579,0.0,0.5
+attributes,baseline,False,0,1,12695,3125,{},4.81,0.45856,0.54144,0.0,0.5
+attributes,baseline,False,0,2,12669,3151,{},4.8,0.5055537924468423,0.4944462075531577,0.0,0.5
+attributes,baseline,False,0,3,12639,3181,{},4.8,0.49701351776171016,0.5029864822382899,0.0,0.5
+attributes,baseline,False,0,4,12630,3190,{},4.8,0.5175548589341693,0.4824451410658307,0.0,0.5

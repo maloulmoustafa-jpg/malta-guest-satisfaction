@@ -1,0 +1,10 @@
+hypothesis,a,b,metric,gain,t,p,significant
+H1,attributes / ridge,attributes / baseline,rmse,0.02890722637207733,36.209032387920495,3.092528587837274e-15,True
+H2,combined / ridge,attributes / ridge,rmse,0.03712591859869118,15.31522154831241,3.86398420863168e-10,True
+H2 (vs sentiment),combined / ridge,sentiment / ridge,rmse,0.01201506605763152,16.778753172211957,1.1456335528539722e-10,True
+H1,attributes / random_forest,attributes / baseline,rmse,0.0456368018232153,57.67559712662652,4.7661122764626305e-18,True
+H2,combined / random_forest,attributes / random_forest,rmse,0.02496571820233508,12.657374650443458,4.702995086208313e-09,True
+H2 (vs sentiment),combined / random_forest,sentiment / random_forest,rmse,0.016533872095654507,12.500376370844625,5.526818316267622e-09,True
+H1,attributes / xgboost,attributes / baseline,rmse,0.044011045513404,49.195474003870395,4.37151587681092e-17,True
+H2,combined / xgboost,attributes / xgboost,rmse,0.026284865350520895,13.160503789360215,2.835370290789498e-09,True
+H2 (vs sentiment),combined / xgboost,sentiment / xgboost,rmse,0.016556246086071584,14.368577731698688,8.978276644514956e-10,True

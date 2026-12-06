@@ -1,0 +1,4 @@
+,VADER negative,VADER neutral,VADER positive
+person negative,37,6,3
+person neutral,0,7,0
+person positive,13,37,97

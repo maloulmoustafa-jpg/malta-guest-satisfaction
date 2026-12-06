@@ -1,0 +1,7 @@
+hypothesis,a,b,metric,gain,t,p,significant
+H1 as classification,attributes / ridge,attributes / baseline,accuracy,0.20247961993088764,12.921902818659923,0.0002068719934700017,True
+H1 as classification,attributes / random_forest,attributes / baseline,accuracy,0.23145464070376773,12.660219126105114,0.00022414809190604692,True
+H1 as classification,attributes / xgboost,attributes / baseline,accuracy,0.23499310951569793,12.580710715789902,0.00022975002544810025,True
+H2 as classification,combined / ridge,attributes / ridge,roc_auc,0.06600770935047393,14.971159736762635,0.0001159634305287927,True
+H2 as classification,combined / random_forest,attributes / random_forest,roc_auc,0.04166465589016723,11.589080654038955,0.00031673769388180215,True
+H2 as classification,combined / xgboost,attributes / xgboost,roc_auc,0.043142331485245065,14.426289793136986,0.0001341984074462334,True

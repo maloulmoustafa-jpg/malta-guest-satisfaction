@@ -1,0 +1,12 @@
+model,setting,typical choice,range chosen
+ridge,alpha,98.777,26.701137911139956 to 180.89524424964222
+random_forest,min_samples_leaf,1,1 to 5
+random_forest,max_features,sqrt,"0.3, sqrt"
+random_forest,max_depth,24.0,24.0 to 24.0
+xgboost,colsample_bytree,0.548,0.5115953540215141 to 0.9202726338531072
+xgboost,learning_rate,0.0196,0.01098657723027204 to 0.027360354556020587
+xgboost,max_depth,5,4 to 8
+xgboost,min_child_weight,5.0,1 to 10
+xgboost,n_estimators,494.0,259 to 793
+xgboost,reg_lambda,0.6456,0.11341724940482203 to 9.45869639336763
+xgboost,subsample,0.7922,0.610167650697638 to 0.9817788569986188

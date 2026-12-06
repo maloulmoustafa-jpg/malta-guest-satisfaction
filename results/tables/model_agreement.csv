@@ -1,0 +1,4 @@
+model_a,model_b,overlap,shared
+ridge,random_forest,4,"sentiment_mean + sentiment_std, host_is_superhost_bin, sentiment_neg_share, amenities_count"
+ridge,xgboost,3,"sentiment_mean + sentiment_std, host_is_superhost_bin, amenities_count"
+random_forest,xgboost,4,"sentiment_mean + sentiment_std, host_is_superhost_bin, calculated_host_listings_count, amenities_count"
