@@ -12,6 +12,20 @@ https://insideairbnb.com/get-the-data/, licensed under CC BY 4.0. The raw files 
 hold reviewer names and review text. Inside Airbnb keeps about the last 12 months online, and older snapshots can
 be requested through its data request form.
 
+## Start here (for markers)
+
+Nothing needs to be installed to check the work.
+
+1. **Read the results.** Open any notebook in the `notebooks` folder on GitHub. Each one is saved with the outputs of the
+   reported run. A good order is `09_research_conclusions` (answers to RQ1 to RQ3 and H1 to H3), `05_modelling_and_ablation`,
+   `06_shap_and_stability`, then `08_artefact`.
+2. **Look at the data.** `data/processed/samples/` holds the first 50 rows of every processed file as CSV, which opens in
+   Excel. The full files are Parquet (open with `pandas.read_parquet`). They hold listing features and review scores only,
+   with no host names, reviewer names or review text.
+3. **Find the tables and figures** quoted in the report in `results/tables` and `results/figures`.
+4. **Rerun it** by following "How to run" below. The "Rerun the analysis, no download needed" route uses the files in this
+   folder and needs no download.
+
 ## Folder structure
 
 ```
