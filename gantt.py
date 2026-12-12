@@ -8,20 +8,20 @@ rows = [
  ("P1", "Proposal, introduction and literature review", "Done", "2026-09-21", "2026-11-02", "2026-09-21", "2026-11-01", ""),
  ("P2", "Download snapshots, ingestion and cleaning", "Done", "2026-11-02", "2026-11-09", "2026-10-30", "2026-11-05", "P1"),
  ("P3", "Language check and VADER scoring", "Done", "2026-11-05", "2026-11-16", "2026-11-03", "2026-11-06", "P2"),
- ("P4", "Draft design chapter", "Done", "2026-11-09", "2026-11-16", "2026-11-08", "2026-11-16", "P2"),
+ ("P4", "Methodology chapter", "Done", "2026-11-09", "2026-11-16", "2026-11-08", "2026-11-16", "P2"),
  ("P5", "Modelling, tests, SHAP, robustness, artefact", "Done", "2026-11-16", "2026-12-14", "2026-11-06", "2026-11-20", "P3"),
- ("P6", "Draft implementation and results", "Done", "2026-11-23", "2026-12-14", "2026-11-14", "2026-11-20", "P5"),
- ("F1", "Proposal feedback, temporal and sample checks", "Feedback", "2026-11-28", "2026-11-30", "2026-11-28", "2026-11-28", "P5"),
- ("F2", "Draft feedback, fallback model, report revision", "Feedback", "2026-12-01", "2026-12-03", "2026-12-01", "2026-12-03", "F1"),
- ("F3", "Label 200 reviews by hand (VADER check)", "Feedback", "2026-12-04", "2026-12-05", "2026-12-04", "2026-12-05", "P3"),
- ("F4", "Rerun code and 15 tests on own laptop", "Feedback", "2026-12-05", "2026-12-05", None, None, "F2"),
- ("F5", "Read and check all chapters", "Feedback", "2026-12-05", "2026-12-06", None, None, "F2"),
- ("F6", "Run notebook 03b, add VADER results", "Feedback", "2026-12-06", "2026-12-08", "2026-12-05", "2026-12-05", "F3"),
- ("F7", "Tutor back, confirm open questions", "Feedback", "2026-12-09", "2026-12-09", None, None, "F5,F6"),
- ("F8", "Apply answers, code freeze and package", "Feedback", "2026-12-10", "2026-12-12", None, None, "F4,F7"),
- ("F9", "Final proofread and submit draft", "Feedback", "2026-12-12", "2026-12-13", None, None, "F8"),
- ("B1", "Buffer before draft deadline", "Buffer", "2026-12-13", "2026-12-14", None, None, "F9"),
- ("G1", "Act on draft feedback", "Final", "2027-01-04", "2027-01-07", None, None, "B1"),
+ ("P6", "Implementation and results chapters", "Done", "2026-11-23", "2026-12-14", "2026-11-14", "2026-11-20", "P5"),
+ ("F1", "Temporal and sample checks", "Extra", "2026-11-28", "2026-11-30", "2026-11-28", "2026-11-28", "P5"),
+ ("F2", "Fallback model, report revision", "Extra", "2026-12-01", "2026-12-03", "2026-12-01", "2026-12-03", "F1"),
+ ("F3", "Label 200 reviews by hand (VADER check)", "Extra", "2026-12-04", "2026-12-05", "2026-12-04", "2026-12-05", "P3"),
+ ("F4", "Rerun code and 15 tests on own laptop", "Extra", "2026-12-05", "2026-12-05", None, None, "F2"),
+ ("F5", "Read and check all chapters", "Extra", "2026-12-05", "2026-12-06", None, None, "F2"),
+ ("F6", "Run notebook 03b, add VADER results", "Extra", "2026-12-06", "2026-12-08", "2026-12-05", "2026-12-05", "F3"),
+ ("F7", "Confirm open questions", "Extra", "2026-12-09", "2026-12-09", None, None, "F5,F6"),
+ ("F8", "Apply answers, code freeze and package", "Extra", "2026-12-10", "2026-12-12", None, None, "F4,F7"),
+ ("F9", "Final proofread and package", "Extra", "2026-12-12", "2026-12-13", None, None, "F8"),
+ ("B1", "Buffer before interim deadline", "Buffer", "2026-12-13", "2026-12-14", None, None, "F9"),
+ ("G1", "Revise report and code", "Final", "2027-01-04", "2027-01-07", None, None, "B1"),
  ("G2", "Proofread, final checks, package code", "Final", "2027-01-07", "2027-01-09", None, None, "G1"),
  ("B2", "Buffer before final deadline", "Buffer", "2027-01-09", "2027-01-11", None, None, "G2"),
 ]
@@ -29,7 +29,7 @@ df = pd.DataFrame(rows, columns=["id", "task", "phase", "ps", "pe", "as_", "ae",
 for c in ["ps", "pe", "as_", "ae"]:
     df[c] = pd.to_datetime(df[c])
 df.to_csv("gantt_plan.csv", index=False)
-milestones = [("Tutor back 9 Dec", "2026-12-09"), ("Draft and code 14 Dec", "2026-12-14"), ("Final 11 Jan", "2027-01-11")]
+milestones = [("Interim deadline 14 Dec", "2026-12-14"), ("Final deadline 11 Jan", "2027-01-11")]
 BLUE, ORANGE, GREY, INK = "#3B6EA8", "#C07A2C", "#8A8F98", "#333333"
 fig, ax = plt.subplots(figsize=(12, 7.2))
 n = len(df)
@@ -61,7 +61,7 @@ for r in df.itertuples():
     for d in filter(None, r.deps.split(",")):
         ax.annotate("", xy=(start_of(r.id), y[r.id]), xytext=(end_of(d), y[d]),
                     arrowprops=dict(arrowstyle="-|>", color=INK, lw=0.6, alpha=0.45, connectionstyle="arc3,rad=0.0", shrinkA=0, shrinkB=2))
-for (lab, d), ha, ty in zip(milestones, ["right", "left", "right"], [n + 0.15, n + 0.75, n + 0.15]):
+for (lab, d), ha, ty in zip(milestones, ["left", "right"], [n + 0.75, n + 0.15]):
     ax.axvline(D(d), color=INK, lw=0.9, ls="--")
     ax.plot(D(d), n - 0.3, marker="D", color=INK, ms=7, clip_on=False)
     off = pd.Timedelta(days=-1.5 if ha == "right" else 1.5)
@@ -79,7 +79,7 @@ plt.setp(ax.get_xticklabels(), rotation=45, ha="right", fontsize=8)
 ax.set_xlim(D("2026-09-15"), D("2027-01-14"))
 ax.grid(axis="x", alpha=0.25); ax.spines[["top", "right"]].set_visible(False)
 from matplotlib.patches import Patch
-ax.legend(handles=[Patch(facecolor="white", edgecolor=GREY, label="planned in proposal"),
+ax.legend(handles=[Patch(facecolor="white", edgecolor=GREY, label="original plan"),
                    Patch(facecolor=BLUE, label="actual"), Patch(facecolor=ORANGE, label="still to do"),
                    Patch(facecolor="white", edgecolor=GREY, hatch="///", label="buffer")],
           loc="lower left", fontsize=8.5, frameon=False, ncol=4, bbox_to_anchor=(0, -0.2))
