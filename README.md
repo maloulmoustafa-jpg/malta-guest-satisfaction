@@ -8,15 +8,15 @@ three with listing grouped cross validation and a corrected resampled t test, an
 the models with grouped SHAP values.
 
 Data source: Inside Airbnb, Malta, snapshots of 26 September 2025 and 21 September 2026,
-https://insideairbnb.com/get-the-data/, licensed under CC BY 4.0. The raw files are not included here, as they
-hold reviewer names and review text. Inside Airbnb keeps about the last 12 months online, and older snapshots can
-be requested through its data request form.
+https://insideairbnb.com/get-the-data/, licensed under CC BY 4.0. The five raw files are included unchanged in `data/raw` under that licence, as Inside Airbnb keeps
+about the last 12 months online and the 2025 snapshot may no longer be downloadable there. Credit Inside Airbnb and the snapshot dates
+when using them.
 
 ## Folder structure
 
 ```
 project/
-├── data/raw/2025-09, 2026-09  Inside Airbnb files (listings.csv.gz, reviews), not redistributed
+├── data/raw/2025-09, 2026-09  Inside Airbnb files (listings.csv.gz, reviews), unchanged, CC BY 4.0
 ├── data/processed/            Parquet outputs of notebooks 01 to 04 (no review text)
 ├── notebooks/                 00 to 09, run in order (03b follows 03, and 05b, 06b, 07b to 07e follow 05, 06 and 07)
 ├── data/validation/           Hand labels without review text, and the key (the original sheet is never shared)
@@ -41,12 +41,12 @@ project/
    Jupyter, or open the PDF and web page copies in the folders next to this project.
 2. **Rerun the analysis, no download needed.** This folder includes the processed data (`data/processed`), the saved
    intermediate results (`results/tables/cache`) and the hand labels without review text (`data/validation`). After
-   step 2 below, notebooks 00, 03b, 04 to 07b, 07e, 08 and 09 and the tests run straight away. With the saved
-   results, 03b, 04, 05, 05b, 07e, 08 and 09 each finish in a few minutes. Notebooks 06 and 06b recompute SHAP
-   values, which takes about one hour and three and a half hours (Table C.1 of the report).
-3. **Rerun everything from the raw data.** Notebooks 01, 02, 03, 07c and 07d read the raw Inside Airbnb files. Download
-   them as in step 1 below. Deleting `results/tables/cache` makes every model train again from scratch, which takes
-   about 9.7 hours on two cores.
+   step 2 below, notebooks 00, 03b, 04 to 07b, 07e, 07f, 08 and 09 and the tests run straight away. With the saved
+   results, 03b, 04, 05, 05b, 07e, 07f, 08 and 09 each finish in a few minutes. Notebooks 06 and 06b recompute SHAP
+   values, which takes about one hour and three and a half hours (Table 24 of the report).
+3. **Rerun everything from the raw data.** Notebooks 01, 02, 03, 07c and 07d read the raw Inside Airbnb files, which
+   are included in `data/raw` both here and in the archive submitted for marking. Deleting `results/tables/cache` makes every model train again from scratch, which takes
+   about 11.5 hours on two cores.
 
 ## How to run
 
@@ -57,9 +57,9 @@ project, next to `src`, `data` and `results`, as they load the shared code from 
 somewhere else stops at its first cell with a message naming the folder it was opened from. In Jupyter, choose the
 kernel **Python (malta)** (Kernel, Change Kernel) so the notebooks use the environment created in step 2.
 
-1. Only for notebooks 01, 02, 03, 07c and 07d, download the five Inside Airbnb files for Malta (https://insideairbnb.com/get-the-data/) and place them,
-   still compressed, as shown below. The data is not included, as the raw files hold reviewer names and review text. Inside Airbnb
-   publishes them under a CC BY 4.0 licence, so credit Inside Airbnb and the snapshot dates when using them.
+1. Notebooks 01, 02, 03, 07c and 07d read the five Inside Airbnb files for Malta, which are already in place, still compressed,
+   as shown below. Nothing needs downloading. Inside Airbnb publishes them under a CC BY 4.0 licence, so credit Inside Airbnb and
+   the snapshot dates when using them.
 
 ```
 data\raw\2025-09\listings.csv.gz    data\raw\2025-09\reviews.csv.gz
@@ -75,12 +75,12 @@ pip install -r requirements.txt
 python -m ipykernel install --user --name malta --display-name "Python (malta)"
 ```
 
-3. Run the 17 notebooks in order (several hours on a four core laptop, most of it in 05, 06, 06b, 07 and 07b).
+3. Run the 18 notebooks in order (several hours on a four core laptop, most of it in 05, 06, 06b, 07 and 07b).
 
 ```bat
 cd notebooks
 set OMP_WAIT_POLICY=PASSIVE
-for %n in (00_project_setup 01_data_ingestion 02_cleaning_and_eda 03_sentiment_vader 03b_vader_validation 04_feature_sets 05_modelling_and_ablation 05b_all_metrics 06_shap_and_stability 06b_model_agreement 07_robustness 07b_robustness_checks 07c_improvement_tests 07d_temporal_evaluation 07e_sample_and_multiple_tests 08_artefact 09_research_conclusions) do jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 %n.ipynb
+for %n in (00_project_setup 01_data_ingestion 02_cleaning_and_eda 03_sentiment_vader 03b_vader_validation 04_feature_sets 05_modelling_and_ablation 05b_all_metrics 06_shap_and_stability 06b_model_agreement 07_robustness 07b_robustness_checks 07c_improvement_tests 07d_temporal_evaluation 07e_sample_and_multiple_tests 07f_host_groups_and_stability 08_artefact 09_research_conclusions) do jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 %n.ipynb
 cd ..
 ```
 
@@ -97,17 +97,19 @@ python artefact\predict.py artefact\example_new_listing.json
 python artefact\predict.py artefact\example_invalid_listing.json
 ```
 
-   The tests should end with 15 passed. The first two commands print a predicted rating with the eight details
-   that moved it most, the third scores a new listing with no reviews through the attributes only fallback,
-   and the last is rejected with the reason.
+   The tests should end with 15 passed. The first two commands print an estimated rating with the eight details
+   that moved it most, and the offer based estimate from the attributes only model, so a host can see how far
+   the reviews move the rating from what the listing's details alone suggest. The third scores a listing with no
+   reviews through the attributes only fallback, whose accuracy on genuinely new listings is not validated, and
+   the last is rejected with the reason. The tool explains and monitors ratings. It is not a forecast.
 
 `src/config.py` has a `FAST_MODE` switch. When it is `True`, notebooks 05 to 08 use 3,000 listings, one repeat
 and a small tuning budget, which is useful only to check the setup. It is `False` for every reported result.
 
 The notebook text is kept in `nb_part1.py`, `nb_findings.py` and `commentary.py`, and `build_notebooks.py` writes
 the notebooks from them. `refresh_text.py` updates the text of a notebook without rerunning it.
-Notebooks 03b, 07d and 07e are written by `build_feedback_notebooks.py` from `nb_03b.py`, `nb_07d.py`, `nb_07e.py`
-and `nb_feedback_findings.py`. Notebook 03b reports results only once all 200 rows of the labelling sheet are filled.
+Notebooks 03b, 07d, 07e and 07f are written by `build_extra_notebooks.py` from `nb_03b.py`, `nb_07d.py`, `nb_07e.py`, `nb_07f.py`
+and `nb_extra_findings.py`. Notebook 03b reads the hand labels without review text in `data/validation`.
 
 ## Notebook map
 
@@ -117,17 +119,18 @@ and `nb_feedback_findings.py`. Notebook 03b reports results only once all 200 ro
 | 01 Initial Data Analysis | Objective 2 | Snapshot overlap, `snapshot_missingness.csv`, `ida_rating_shape.csv`, `ida_numeric_shape.csv`, `ida_near_constant.csv`, `ida_consistency.csv` |
 | 02 Exploratory Data Analysis | Objective 2, H1 and H3 evidence, leakage rule | `rating_ceiling.csv`, `snapshot_shift.csv`, `leakage_correlations.csv`, rating histogram |
 | 03 Sentiment analysis (VADER) | Objective 3, H2 evidence | `review_scores.parquet` (no text), `listing_sentiment.parquet` |
-| 03b VADER validation | Objective 3, tutor and second marker feedback | `vader_validation_scores.csv`, `vader_validation_confusion.csv` (after the 200 reviews are labelled) |
-| 04 Feature engineering and preprocessing | Objectives 2 and 3, ablation | `row_counts.csv` (Table 3.1), `feature_sets.csv`, `check_log_transform.csv`, `check_price_within_year.csv`, `modelling_table.parquet` |
+| 03b VADER validation | Objective 3, accuracy of VADER against hand labels | `vader_validation_scores.csv`, `vader_validation_confusion.csv` (after the 200 reviews are labelled) |
+| 04 Feature engineering and preprocessing | Objectives 2 and 3, ablation | `row_counts.csv` (Table 3), `feature_sets.csv`, `check_log_transform.csv`, `check_price_within_year.csv`, `modelling_table.parquet` |
 | 05 Modelling and ablation | Objective 4, RQ1, RQ2, H1, H2 | `cv_results.csv`, `error_by_band.csv`, `hypothesis_tests.csv` |
-| 05b All metrics | Objectives 4 and 6 | `regression_all_metrics.csv`, `classification_all_metrics.csv`, `early_warning_metrics.csv`, confusion matrices and ROC curves |
+| 05b All metrics | Objectives 4 and 6 | `regression_all_metrics.csv`, `classification_all_metrics.csv`, `flag_metrics.csv`, confusion matrices and ROC curves |
 | 06 SHAP and stability | Objective 5, RQ3, H3 | `shap_by_snapshot.csv`, top 10 chart |
 | 06b Model agreement | Objective 5, RQ3 | `shap_by_model.csv`, `model_agreement.csv` |
 | 07 Robustness | Objective 6 | Median split classification, sentiment as second target |
 | 07b Robustness checks | Objective 6 | No superhost model, ten review recheck, balanced rating band weights |
 | 07c Improvement tests | Extension | `improvement_tests.csv`, `complaint_themes.csv` |
-| 07d Temporal evaluation | Proposal feedback, estimation against prediction | `review_cutoffs.csv`, `out_of_time_results.csv`, `out_of_time_tests.csv`, `prospective_results.csv`, `prospective_tests.csv`, `prospective_change.csv`, `temporal_summary.csv` |
-| 07e Sample checks and multiple tests | Proposal feedback, English only sample, multiple comparisons, run times | `representativeness.csv`, `english_share_by_locality.csv`, `error_by_english_share.csv`, `hypothesis_tests_holm.csv`, `secondary_tests_holm.csv`, `run_time_benchmark.csv` |
+| 07d Temporal evaluation | Objective 6, estimation against prediction | `review_cutoffs.csv`, `out_of_time_results.csv`, `out_of_time_tests.csv`, `prospective_results.csv`, `prospective_tests.csv`, `prospective_change.csv`, `temporal_summary.csv` |
+| 07e Sample checks and multiple tests | Objective 6, English only sample, multiple comparisons, run times | `representativeness.csv`, `english_share_by_locality.csv`, `error_by_english_share.csv`, `hypothesis_tests_holm.csv`, `secondary_tests_holm.csv`, `run_time_benchmark.csv` |
+| 07f Host groups and stability | Objectives 5 and 6, dependence between a host's listings and between snapshots | `host_grouped_check.csv`, `host_grouped_tests.csv`, `stability_bootstrap_overlap.csv`, `stability_bootstrap_top5_share.csv` |
 | 08 Artefact | Artefact | `models/final_model.joblib`, pytest results |
 | 09 Research conclusions | All RQs and hypotheses | Answers, verdicts and what the study can and cannot claim |
 

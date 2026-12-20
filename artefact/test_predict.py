@@ -58,6 +58,11 @@ def test_listing_without_reviews_uses_cold_start_fallback():
     result = predict(listing)
     assert result["cold_start_fallback"] is True
     assert 1 <= result["predicted_rating"] <= 5
+    assert result["offer_based_estimate"] is None
+    full = predict(_listing(3))
+    assert full["cold_start_fallback"] is False
+    assert 1 <= full["offer_based_estimate"] <= 5
+    assert abs(full["predicted_rating"] - full["offer_based_estimate"] - full["difference_from_offer"]) < 0.002
 
 
 def test_explanation_adds_up_to_the_prediction():

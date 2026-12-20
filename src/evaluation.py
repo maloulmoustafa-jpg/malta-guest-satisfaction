@@ -257,13 +257,16 @@ def corrected_resampled_ttest(diffs, n_train, n_test):
     return float(d.mean()), float(t), float(p)
 
 
-def equivalence_from_summary(gain, p, n_folds=15, margin=0.01, level=0.90):
+def equivalence_from_summary(gain, p, n_folds=15, margin=0.01, level=0.90, p_significance=None, alpha=0.05):
     """Two one sided tests (Lakens, 2017) for a corrected resampled t test.
 
     Rebuilds the corrected standard error from the reported mean gain and its
     two sided p value, then asks whether the 90% interval of the gain lies
-    inside plus or minus `margin` stars. A non significant gain is not called
-    "no difference" unless this interval sits inside the margin.
+    inside plus or minus `margin` stars. Equivalence and a significant
+    difference are separate properties and can hold together: a gain can be
+    real yet known to be smaller than the margin. `p_significance` is the p
+    value used for the significance part, for example Holm adjusted within a
+    family, and defaults to `p`.
     Returns (low, high, tost_p, reading).
     """
     df = n_folds - 1
@@ -274,10 +277,16 @@ def equivalence_from_summary(gain, p, n_folds=15, margin=0.01, level=0.90):
     q = stats.t.ppf(1 - (1 - level) / 2, df)
     low, high = gain - q * se, gain + q * se
     tost_p = max(stats.t.sf((gain + margin) / se, df), stats.t.cdf((gain - margin) / se, df))
+    significant = (p if p_significance is None else p_significance) < alpha
     if -margin < low and high < margin:
-        reading = "better, but by less than the margin" if low > 0 else ("worse, but by less than the margin" if high < 0 else "equivalent within the margin")
+        if significant:
+            reading = "equivalent, and significantly " + ("better" if gain > 0 else "worse")
+        else:
+            reading = "equivalent, no significant difference"
     elif low >= margin:
         reading = "better by at least the margin"
+    elif high <= -margin:
+        reading = "worse by at least the margin"
     else:
         reading = "inconclusive"
     return float(low), float(high), float(tost_p), reading

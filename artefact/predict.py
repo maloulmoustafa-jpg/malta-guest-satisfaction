@@ -150,6 +150,11 @@ def predict(listing, bundle_path: Path = BUNDLE_PATH, top_n: int = 8) -> dict:
     Returns the predicted rating (kept within 1 to 5), the SHAP base value (the
     model's average prediction on its training listings), the market average
     rating, any clipping adjustment, and the top_n grouped contributions.
+    When the main model is used, it also returns the offer based estimate from
+    the attributes only model, the rating the listing's details alone would lead
+    one to expect, and the difference that review sentiment makes to it. A
+    listing estimated well below its offer based estimate points a host to
+    service and reviews, one with a low offer based estimate to the offer itself.
     """
     import shap
     full = load_bundle(bundle_path)
@@ -173,6 +178,10 @@ def predict(listing, bundle_path: Path = BUNDLE_PATH, top_n: int = 8) -> dict:
     grouped = grouped.reindex(grouped.abs().sort_values(ascending=False).index)
 
     clipped = float(np.clip(raw_pred, 1, 5))
+    offer = None
+    if bundle is full and full.get("fallback"):
+        fallback = full["fallback"]
+        offer = float(np.clip(fallback["pipeline"].predict(validate(listing, fallback))[0], 1, 5))
     return {
         "predicted_rating": round(clipped, 3),
         "model": bundle["model_name"],
@@ -183,6 +192,8 @@ def predict(listing, bundle_path: Path = BUNDLE_PATH, top_n: int = 8) -> dict:
         "market_average_rating": round(float(full.get("market_mean", float("nan"))), 3),
         "raw_prediction": round(raw_pred, 3),
         "clipping_adjustment": round(clipped - raw_pred, 3),
+        "offer_based_estimate": None if offer is None else round(offer, 3),
+        "difference_from_offer": None if offer is None else round(clipped - offer, 3),
         "explanation": [{"feature": k, "contribution": round(float(v), 4)} for k, v in grouped.head(top_n).items()],
         "all_contributions_sum": round(float(contributions.sum()), 4),
     }

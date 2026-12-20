@@ -77,7 +77,7 @@ C["05_modelling_and_ablation"] = [
     st(4, "Set up the tuning search",
        "Every model has dials, such as how deep each tree can grow. Instead of guessing, the computer tries 20 different "
        "dial settings for each model and keeps the one that does best on listings held back from training.",
-       "`RandomizedSearchCV` with 20 settings drawn from the ranges below (Table 3.3 of the Design chapter), scored by "
+       "`RandomizedSearchCV` with 20 settings drawn from the ranges below (Table 5 of the Design chapter), scored by "
        "RMSE on three inner `GroupKFold` folds inside each outer training fold. This is nested cross validation, so the "
        "outer test fold never influences the chosen settings. Random search was preferred to a full grid search, which "
        "would need thousands of fits for XGBoost's seven settings, and it finds good settings with far fewer tries "
@@ -252,11 +252,11 @@ C["05b_all_metrics"] = [
        "`regression_all_metrics_folds.csv`."),
     st(5, "Measure how well weak listings are flagged",
        "A host or manager mostly wants to know which listings are at risk. Here the rating predictions are turned into a yes "
-       "or no warning, flagging a listing when its predicted rating is low, and checked against which listings really are "
+       "or no flag, marking a listing when its predicted rating is low, and checked against which listings really are "
        "below 4.5.",
        "Positive class = actual rating below 4.5 (13.1% of rows). A listing is flagged when its prediction falls below 4.5, "
        "4.6 or 4.7. Accuracy, precision, recall, F1 and ROC AUC (with the prediction as the score) per fold, averaged over "
-       "15 folds. Saved to `early_warning_metrics.csv`."),
+       "15 folds. Saved to `flag_metrics.csv`."),
     st(6, "Report all classification measures",
        "The above or below median question from notebook 07 is scored in every standard way, so a reader can see not just "
        "how often the model is right but which mistakes it makes.",
@@ -285,7 +285,7 @@ RESULTS["05b_all_metrics"] = {
              "maximum error 1.85. The maximum error barely improves on the baseline (2.54), as the largest misses are listings "
              "rated far below their reviews and details suggest. MAPE is small for every model, since ratings sit between 1 and 5 "
              "and mostly near 5, so RMSE and MAE are the more telling measures."),
-    4: found("The rating predictions work as an early warning. Flagging every listing predicted below 4.6 flags 16% of listings, "
+    4: found("The rating estimates separate weak listings well. Flagging every listing predicted below 4.6 flags 16% of listings, "
              "catches 61% of the weak ones, and half of the flagged listings really are weak. A stricter cut of 4.5 is right "
              "two times in three but catches only 40%. Listing details alone catch fewer weak listings at every cut.",
              "Combined Random Forest at 4.6, precision 0.50, recall 0.61, F1 0.55, accuracy 0.87, ROC AUC 0.88. Attributes "
@@ -308,18 +308,18 @@ RESULTS["05b_all_metrics"] = {
 }
 OUTRO["05b_all_metrics"] = summary(
     ["Rebuilt the predictions of all ten regression and ten classification configurations from their saved settings.",
-     "Reported every standard regression and classification measure, an early warning test and confusion matrices with ROC curves."],
+     "Reported every standard regression and classification measure, a test of flagging weak listings and confusion matrices with ROC curves."],
     ["The rebuilt predictions match the original run exactly.",
      "Regression, combined Random Forest RMSE 0.181, MAE 0.124, median error 0.087, R squared 0.48, 88% within a quarter star.",
      "Classification, combined Random Forest accuracy 0.77, precision 0.77, recall 0.78, F1 0.77, ROC AUC 0.85.",
-     "Early warning at 4.6, precision 0.50, recall 0.61, F1 0.55, against nothing caught by the baseline.",
+     "Flagging below 4.6, precision 0.50, recall 0.61, F1 0.55, against nothing caught by the baseline.",
      "Listing details beat review tone in the classification task, the reverse of the rating task."],
     [("Report all regression measures", "Yes", "Nine measures, combined set best on every one"),
      ("Report all classification measures", "Yes", "Eight measures, confusion matrices and ROC curves"),
      ("Measure flagging of weak listings", "Yes", "Precision, recall and F1 at three cut offs"),
      ("Use the same models as before", "Yes", "Differences of 1e-16 or less")],
     ["Classification uses one repeat of five folds, so its measures are less precise than the 15 fold regression results.",
-     "The early warning cut offs were chosen as round values, not tuned, so a tuned cut could do slightly better."])
+     "The flagging cut offs were chosen as round values, not tuned, so a tuned cut could do slightly better."])
 
 INTRO["06_shap_and_stability"] = intro(
     "06 SHAP and Stability",
@@ -620,8 +620,8 @@ RESULTS["07c_improvement_tests"] = {
     7: found("Listings with at least one cleanliness complaint have a median rating of 4.71 and twice the share below 4.5 (21% "
              "against 10%). The complaint counts improve the guesses most for weak listings and for top listings.",
              "MAE below 4.5 falls from 0.290 to 0.274 and above 4.75 from 0.095 to 0.089, with no change in the middle band.",
-             "Cleaning standards are the most practical lever the reviews point to, and a cleanliness mention is an early "
-             "warning a host can act on within days."),
+             "Cleaning standards are the most practical lever the reviews point to, and a cleanliness complaint is "
+             "something a host can act on within days."),
 }
 OUTRO["07c_improvement_tests"] = summary(
     ["Tested deeper forests, averaging the two tree models, four extra tone measures and four complaint themes from review text.",
@@ -703,7 +703,7 @@ both years, and all three models agree on the top two.
 
 **Technical note.** Grouped SHAP top five overlap 5 of 5, rank agreement 0.97 across all 28 groups (notebook 06). Between
 models the top five overlap by 3 or 4, and the host's number of listings ranks third for the tree models but ninth for
-Ridge, so that driver is stated with more caution (notebook 06b).
+Ridge, so that predictor is stated with more caution (notebook 06b).
 
 **H3. At least three of the five most important features are the same in both snapshots.**
 **Supported**, 5 of 5 shared.
@@ -736,14 +736,14 @@ and the main reasons stayed the same across the year the new rules began.
 * Listing details and review tone together predict Malta Airbnb ratings much better than guessing, for established
   listings with English reviews.
 * What guests write adds information that listing details miss.
-* The main drivers were stable between September 2025 and September 2026.
+* The main predictors were stable between September 2025 and September 2026.
 
 ## What the study cannot claim
 
 * **It does not show cause and effect.** It shows which details go with higher ratings, not that changing them will raise
   a rating. Superhosts are rated higher partly because the badge is earned through high ratings.
 * **Part of the H2 gain is built in.** Reviews and ratings come from the same guests, so they are expected to agree.
-* **It does not show the 2026 rules had no effect.** Three months is early, and stable drivers are not the same as no
+* **It does not show the 2026 rules had no effect.** Three months is early, and stable predictors are not the same as no
   change in the market.
 * **It does not cover every listing.** Newer and weaker listings with fewer than three English reviews are under
   represented, and four in ten reviews are not in English.

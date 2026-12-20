@@ -1,4 +1,4 @@
-driver,group,listings,median rating,share below 4.5
+predictor,group,listings,median rating,share below 4.5
 Superhost,no,9145,4.71,0.20612356478950247
 Superhost,yes,6332,4.89,0.022109917877447885
 Host listings,1,3532,4.88,0.050396375990939976

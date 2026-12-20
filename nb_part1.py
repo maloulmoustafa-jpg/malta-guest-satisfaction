@@ -1069,7 +1069,7 @@ B["04_feature_sets"] = [
            "Put the preparation into one pipeline", "Prepare the regression target", "Test a log transform for the linear model",
            "Test price measured within each year", "Prepare the classification target", "Check rating band balance",
            "Prove the test data stays separate", "Save the modelling table"],
-          "Objectives 2 and 3. Table 3.1 of the Design chapter comes from Step 2."),
+          "Objectives 2 and 3. Table 3 of the Design chapter comes from Step 2."),
     md("""### Carried forward from notebooks 01 to 03
 
 {{carry}}"""),
@@ -1535,7 +1535,7 @@ order, in September 2025 and September 2026, and all three models agree on the t
 
 **Technical note.** Top five overlap 5 of 5, rank agreement 0.97 across all 28 groups. **H3 is supported.** Between
 models, the top five overlap by 3 or 4. The host's number of listings ranks third for the tree models but ninth for
-Ridge, so that driver is stated with more caution."""),
+Ridge, so that predictor is stated with more caution."""),
     step(6, "Check the verdicts against the robustness tests",
          "This step checks whether the answers change when the setup changes, like asking the same question in different ways.",
          "Reads the test tables from notebooks 07 and 07b."),
@@ -1571,9 +1571,9 @@ improve.round(4)"""),
     step(9, "Turn the results into business terms",
          "Numbers like RMSE mean little to a host. This step turns the results into plain measures, such as how many weak "
          "listings the tool would catch early, and how ratings differ between kinds of hosts and listings.",
-         "Early warning uses the out of fold predictions of the best combined model from notebook 05 Step 12, so every listing "
+         "Flagging uses the out of fold predictions of the best combined model from notebook 05 Step 12, so every listing "
          "is judged by a model that never saw it. Precision is the share of flagged listings that are truly below 4.5, recall "
-         "the share of listings below 4.5 that get flagged. Driver gaps are medians and shares below 4.5 in the modelling "
+         "the share of listings below 4.5 that get flagged. Predictor gaps are medians and shares below 4.5 in the modelling "
          "sample. They describe associations, not causes."),
     code("""oof = pd.read_csv(config.TABLES / "oof_predictions.csv")
 weak = oof["actual"] < 4.5
@@ -1582,11 +1582,11 @@ for cut in [4.5, 4.6, 4.65, 4.7]:
     flag = oof["predicted"] < cut
     rows.append({"flag when predicted below": cut, "share of listings flagged": flag.mean(),
                  "flagged that are truly below 4.5 (precision)": weak[flag].mean(), "weak listings caught (recall)": flag[weak].mean()})
-warning = pd.DataFrame(rows).set_index("flag when predicted below")
+flags = pd.DataFrame(rows).set_index("flag when predicted below")
 top = oof.nsmallest(len(oof) // 10, "predicted")
 print(f"Listings below 4.5 overall: {weak.mean():.1%}. In the 10% with the lowest predictions: {(top['actual'] < 4.5).mean():.1%}, "
       f"which holds {(top['actual'] < 4.5).sum() / weak.sum():.1%} of all weak listings")
-display(warning.round(3))
+display(flags.round(3))
 df = pd.read_parquet(config.PROCESSED / "modelling_table.parquet")
 groups = {
     "Superhost": df["host_is_superhost_bin"].map({1.0: "yes", 0.0: "no"}),
@@ -1598,11 +1598,11 @@ groups = {
 rows = []
 for name, gcol in groups.items():
     for level, g in df.groupby(gcol, observed=True):
-        rows.append({"driver": name, "group": level, "listings": len(g), "median rating": g[config.TARGET].median(),
+        rows.append({"predictor": name, "group": level, "listings": len(g), "median rating": g[config.TARGET].median(),
                      "share below 4.5": (g[config.TARGET] < 4.5).mean()})
-drivers = pd.DataFrame(rows).set_index(["driver", "group"])
-drivers.to_csv(config.TABLES / "business_drivers.csv")
-drivers.round(3)"""),
+predictors = pd.DataFrame(rows).set_index(["predictor", "group"])
+predictors.to_csv(config.TABLES / "business_predictors.csv")
+predictors.round(3)"""),
     found("c09_business"),
     md("""{{business_breakdown}}"""),
     md("""## Notebook Summary
@@ -1626,14 +1626,14 @@ even more, and the main reasons stayed the same across the year the new rules be
 * Listing details and review tone together predict Malta Airbnb ratings much better than guessing, for established
   listings with English reviews.
 * What guests write adds information that listing details miss.
-* The main drivers were stable between September 2025 and September 2026.
+* The main predictors were stable between September 2025 and September 2026.
 
 ### What the study cannot claim
 
 * **It does not show cause and effect.** It shows which details go with higher ratings, not that changing them will
   raise a rating. For example, superhosts have higher ratings partly because the badge is earned through high ratings.
 * **Part of the H2 gain is built in.** Reviews and ratings come from the same guests, so they are expected to agree.
-* **It does not show the 2026 rules had no effect.** Three months is early, and stable drivers are not the same as no
+* **It does not show the 2026 rules had no effect.** Three months is early, and stable predictors are not the same as no
   change in the market.
 * **It does not cover every listing.** Newer and weaker listings with fewer than three English reviews are under
   represented, and four in ten reviews are not in English.

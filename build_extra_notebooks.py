@@ -1,13 +1,14 @@
-"""Builds the notebooks added after the proposal feedback: 03b, 07d and 07e.
+"""Builds notebooks 03b, 07d, 07e and 07f.
 
-Usage: python build_feedback_notebooks.py [name ...]
+Usage: python build_extra_notebooks.py [name ...]
 """
 import sys, importlib
 from pathlib import Path
 import nbformat as nbf
 
 NB = Path(__file__).resolve().parent / "notebooks"
-BOOKS = {"03b_vader_validation": "nb_03b", "07d_temporal_evaluation": "nb_07d", "07e_sample_and_multiple_tests": "nb_07e"}
+BOOKS = {"03b_vader_validation": "nb_03b", "07d_temporal_evaluation": "nb_07d", "07e_sample_and_multiple_tests": "nb_07e",
+         "07f_host_groups_and_stability": "nb_07f"}
 only = sys.argv[1:]
 for name, mod in BOOKS.items():
     if only and name not in only:

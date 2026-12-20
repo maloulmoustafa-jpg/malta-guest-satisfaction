@@ -1,0 +1,7 @@
+group,2025-09,2026-09
+calculated_host_listings_count,1.0,1.0
+host_is_superhost_bin,1.0,1.0
+sentiment_mean + sentiment_std,1.0,1.0
+sentiment_neg_share,1.0,1.0
+latitude + longitude,0.5,0.75
+amenities_count,0.5,0.25

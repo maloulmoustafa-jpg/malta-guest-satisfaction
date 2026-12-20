@@ -23,7 +23,7 @@ CELLS = [
 7. Agreement between two people (if a second rater was used)
 8. Summary for the report
 
-**Link to the study.** Answers the tutor's and second marker's requests to validate VADER on a manually assessed sample (Design chapter, sentiment section). It supports the sentiment features behind H2."""),
+**Link to the study.** Validates VADER on a manually assessed sample (Design chapter, sentiment section). It supports the sentiment features behind H2."""),
     md("""## Step 1. Load the tools
 
 **In simple words.** Opens the shared code and settings used by every notebook.

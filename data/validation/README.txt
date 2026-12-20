@@ -1,10 +1,8 @@
-VADER validation files used by notebook 03b.
+VADER validation files (notebook 03b)
 
-vader_labels_without_review_text.xlsx  the author's 200 hand labels. The review text is removed, as the
-                                       ethics approval does not allow review text to be shared. The labels
-                                       are unchanged.
-vader_validation_key.csv               item number, review and listing ids, sampling layer, VADER score
-                                       and label, and weight of each item.
+Place these two files in this folder before running notebook 03b:
+  Maloul_2515705_VADER_Validation_Labelling.xlsx   the blind labelling sheet, filled in
+  vader_validation_key.csv                          the key with review ids, VADER scores and weights
 
-Notebook 03b runs on these two files and reproduces Table 4.3. The author's original sheet, with review
-text, is named Maloul_2515705_VADER_Validation_Labelling.xlsx and is never shared.
+The labelling sheet holds review text, so it is kept with the raw data and is never
+shared, quoted or included in the submitted code, in line with the ethics approval.

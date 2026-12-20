@@ -4,7 +4,7 @@ from nb_common import md, code, SETUP, FOUND
 CELLS = [
     md("""# 07e Sample Checks and Multiple Tests
 
-**What this notebook is for.** Three questions raised in the proposal feedback are answered here. Are the listings with at least three English reviews a fair picture of the rated market, or does the English only rule leave out a different kind of listing? How do the hypothesis verdicts hold once many tests are run together? Which gains are large enough to matter, not just larger than chance? It also records how long each notebook takes to run.
+**What this notebook is for.** Three questions are answered here. Are the listings with at least three English reviews a fair picture of the rated market, or does the English only rule leave out a different kind of listing? How do the hypothesis verdicts hold once many tests are run together? Which gains are large enough to matter, not just larger than chance? It also records how long each notebook takes to run.
 
 ### Objectives
 
@@ -12,8 +12,7 @@ CELLS = [
 2. Show the English share of reviews by locality, and check whether the model errs more where English reviews are a minority.
 3. Apply Holm's correction across the core hypothesis tests and across each family of secondary tests.
 4. Apply a practical threshold of 0.01 stars to every RMSE gain, and test equivalence within that margin where a gain is small or not significant.
-5. Show how unlikely the H3 overlap rule is to be met by chance.
-6. Record run times and the machine they were measured on.
+5. Record run times and the machine they were measured on.
 
 ### Steps in this notebook
 
@@ -24,11 +23,10 @@ CELLS = [
 5. Holm's correction for the core tests
 6. Holm's correction and the practical threshold for secondary tests
 7. Equivalence checks, so no difference is never assumed
-8. Chance level for the H3 overlap rule
-9. Run time benchmark
-10. Summary for the report
+8. Run time benchmark
+9. Summary for the report
 
-**Link to the study.** Answers the second marker's question on English only reviews and the tutor's points on multiple comparisons, practical importance and computing needs (Design chapter, sample and evaluation sections, and Appendix)."""),
+**Link to the study.** Covers the English only sample, multiple comparisons, practical importance and computing needs (Design chapter, sample and evaluation sections, and Appendix)."""),
     md("""## Step 1. Load the tools
 
 **In simple words.** Opens the shared code and settings used by every notebook.
@@ -188,27 +186,37 @@ sec[["family", "comparison", "metric", "gain", "p (Holm)", "significant after Ho
 
 **In simple words.** A test that finds no significant gain does not show that two set ups are the same. It may simply lack the precision to see a gain. This step asks the opposite question for every small or non significant comparison. Is the gain known to lie within plus or minus 0.01 stars, the practical threshold? Only then is it called equivalent.
 
-**Technical note.** Two one sided tests (Lakens, 2017) on the corrected resampled t test, with the corrected standard error rebuilt from each saved gain and p value over 15 folds, `evaluation.equivalence_from_summary`. The 90% interval of the gain is compared with the margin of plus or minus 0.01 stars. Readings are equivalent within the margin, better but by less than the margin, better by at least the margin, or inconclusive when the interval crosses the margin."""),
+**Technical note.** Two one sided tests (Lakens, 2017) on the corrected resampled t test, with the corrected standard error rebuilt from each saved gain and p value over 15 folds, `evaluation.equivalence_from_summary`. The 90% interval of the gain is compared with the margin of plus or minus 0.01 stars. Equivalence and a significant difference are separate properties and can hold together, as a gain can be real yet known to be smaller than the margin. Each comparison therefore gets one of four readings. Equivalent with no significant difference, equivalent and significantly better (or worse), better by at least the margin, or inconclusive when the interval crosses the margin. Significance uses the Holm adjusted p value from Step 6 wherever the comparison belongs to a secondary family there, so each comparison gets the same verdict in both tables. The preparation choices and the two extra forward comparisons are not in Step 6 and are corrected within their own group."""),
     code("""rows = []
 prep = pd.read_csv(config.TABLES / "check_preparation_choices.csv")
 for _, r in prep.iterrows():
-    rows.append(("preparation choice", f"{r['model']}, {r['alternative']} against main choice", r["gain from alternative"], r["p"]))
+    rows.append(("preparation choice", f"{r['model']}, {r['alternative']} against main choice", r["gain from alternative"], r["p"], None))
 tg = pd.read_csv(config.TABLES / "tuning_gain.csv")
 for _, r in tg.iterrows():
-    rows.append(("tuning", f"{r['model']} tuned against default", r["gain"], r["p"]))
+    rows.append(("tuning", f"{r['model']} tuned against default", r["gain"], r["p"], f"{r['model']} tuned against {r['model']} default"))
 imp = pd.read_csv(config.TABLES / "improvement_tests.csv").dropna(subset=["p"])
 for _, r in imp.iterrows():
-    rows.append(("extension", f"{r['variant']} against {r['compared with']}", r["gain"], r["p"]))
+    c = f"{r['variant']} against {r['compared with']}"
+    rows.append(("extension", c, r["gain"], r["p"], c))
 pt = pd.read_csv(config.TABLES / "prospective_tests.csv")
 for _, r in pt[pt["family"] == "beyond the 2025 rating"].iterrows():
-    rows.append(("forward test", f"{r['a']} against {r['b']}", r["rmse gain"], r["p"]))
+    c = f"{r['a']} against {r['b']}"
+    rows.append(("forward test", c, r["rmse gain"], r["p"], c))
 pf = pd.read_csv(config.TABLES / "cache" / "prospective_folds.csv")
 for a, b in [("random_forest | lag + sentiment", "carry forward"), ("random_forest | lag + attributes", "carry forward")]:
     ra, rb = pf[pf.config == a].sort_values(["repeat", "fold"]), pf[pf.config == b].sort_values(["repeat", "fold"])
     g, t, p = evaluation.corrected_resampled_ttest(rb["rmse"].to_numpy() - ra["rmse"].to_numpy(), ra["n_train"].mean(), ra["n_test"].mean())
-    rows.append(("forward test", f"{a} against {b}", g, p))
-eq = pd.DataFrame(rows, columns=["family", "comparison", "rmse gain", "p"])
-eq[["90% low", "90% high", "equivalence p", "reading"]] = [evaluation.equivalence_from_summary(g, p) for g, p in zip(eq["rmse gain"], eq["p"])]
+    rows.append(("forward test", f"{a} against {b}", g, p, None))
+eq = pd.DataFrame(rows, columns=["family", "comparison", "rmse gain", "p", "step 6 key"])
+holm6 = pd.read_csv(config.TABLES / "secondary_tests_holm.csv").query("metric == 'rmse'").set_index("comparison")["p (Holm)"]
+eq["p (Holm)"] = eq["step 6 key"].map(holm6)
+rest = eq["p (Holm)"].isna()
+eq.loc[rest, "p (Holm)"] = eq[rest].groupby("family")["p"].transform(lambda x: evaluation.holm(x.to_numpy()))
+eq["Holm taken from"] = np.where(rest, "own group in this table", "Step 6 family")
+eq = eq.drop(columns="step 6 key")
+eq[["90% low", "90% high", "equivalence p", "reading"]] = [
+    evaluation.equivalence_from_summary(g, p, p_significance=ph) for g, p, ph in zip(eq["rmse gain"], eq["p"], eq["p (Holm)"])]
+eq["equivalent within 0.01"] = eq["reading"].str.startswith("equivalent")
 eq.to_csv(config.TABLES / "equivalence_checks.csv", index=False)
 print(eq["reading"].value_counts().to_string())
 eq.round(4)"""),
@@ -226,26 +234,11 @@ year = pd.Series({"mean 2025": yv[snap == "2025-09"].mean(), "mean 2026": yv[sna
 pd.DataFrame(year, columns=["market mean rating"]).T.to_csv(config.TABLES / "year_on_year_rating.csv", index=False)
 year.to_frame("market mean rating").round(4)"""),
     FOUND["equiv"],
-    md("""## Step 8. Chance level for the H3 overlap rule
-
-**In simple words.** H3 counts as supported if at least three of the five most important feature groups are the same in both years. This step checks how often that would happen by pure chance if the two rankings had nothing to do with each other.
-
-**Technical note.** If two top five lists were drawn at random from the same 28 feature groups, their overlap would follow a hypergeometric distribution (28 groups, 5 drawn, 5 marked). The chance of an overlap of three or more is the false alarm rate of the rule. Spearman rank correlation over all 28 groups is reported alongside, so the rule does not rest on the top five alone."""),
-    code("""from scipy.stats import hypergeom
-shap_snap = pd.read_csv(config.TABLES / "shap_by_snapshot.csv", index_col=0)
-n_groups = len(shap_snap)
-dist = hypergeom(M=n_groups, n=5, N=5)
-chance = pd.DataFrame({"overlap": range(6), "chance probability": [dist.pmf(k) for k in range(6)]})
-p3 = dist.sf(2)
-print(f"{n_groups} groups. Expected chance overlap {dist.mean():.2f} of 5. P(overlap of 3 or more by chance) = {p3:.3f}. "
-      f"P(overlap of 5) = {dist.pmf(5):.6f}")
-chance.round(5)"""),
-    FOUND["h3chance"],
-    md("""## Step 9. Run time benchmark
+    md("""## Step 8. Run time benchmark
 
 **In simple words.** Records how long each notebook takes, so a reader knows what computer is needed to repeat the study. A second run is much faster because finished results are saved and read back.
 
-**Technical note.** Development machine with 2 processor cores and 8 GB of memory, the cloud workspace used to build the notebooks. Times marked `measured` come from the cell timings saved inside the executed notebooks. Times marked `timed in full run` were recorded by hand during the full run of November 2026. Notebooks 04, 05, 05b, 07, 07b, 07c and 07d save each finished result in `results/tables/cache` and read it back on a second run, which then takes about a minute each. The whole study ran within 8 GB of memory."""),
+**Technical note.** Development machine with 2 processor cores and 8 GB of memory, the cloud workspace used to build the notebooks. Times marked `measured` come from the cell timings saved inside the executed notebooks. Times marked `timed in full run` were recorded during the full run of November 2026, and for 07f during its full run of December 2026. Notebooks 04, 05, 05b, 07, 07b, 07c, 07d and 07f save each finished result in `results/tables/cache` and read it back on a second run, which then takes about a minute each. The whole study ran within 8 GB of memory."""),
     code("""import os, platform, psutil, json
 from datetime import datetime
 machine = {"processor cores": os.cpu_count(), "memory (GB)": round(psutil.virtual_memory().total / 1e9, 1),
@@ -277,6 +270,7 @@ bench = pd.DataFrame([
     ("07c_improvement_tests", "seven variants and complaint counting", None, "measured", None),
     ("07d_temporal_evaluation", "out of time and prospective tests", 2.1, "timed in full run", 1),
     ("07e_sample_and_multiple_tests", "this notebook", 1, "timed in full run", 1),
+    ("07f_host_groups_and_stability", "host grouped folds and SHAP resampling", 113, "timed in full run", 1),
     ("08_artefact", "final model, cold start fallback and 15 automated tests", None, "measured", None),
     ("09_research_conclusions", "reads saved results", 1, "timed in full run", 1),
 ], columns=["notebook", "main work", "minutes", "basis", "_"]).drop(columns="_")
@@ -288,7 +282,7 @@ bench.to_csv(config.TABLES / "run_time_benchmark.csv", index=False)
 print(f"Total first run about {bench['minutes'].sum() / 60:.1f} hours on {machine['processor cores']} cores")
 bench"""),
     FOUND["bench"],
-    md("""## Step 10. Summary for the report
+    md("""## Step 9. Summary for the report
 
 **In simple words.** The numbers the Design, Results and Discussion chapters quote from this notebook.
 
@@ -302,8 +296,9 @@ bench"""),
     "core tests significant after Holm": f"{int(core['significant after Holm'].sum())} of {len(core)}",
     "core tests above 0.01 stars": f"{int(core['practically important'].sum())} of {len(core)}",
     "secondary RMSE gains significant but below 0.01 stars": int(((sec['metric'] == 'rmse') & sec['significant after Holm'] & (sec['gain'] < PRACTICAL)).sum()),
-    "comparisons shown equivalent or smaller than 0.01 stars": f"{int(eq['reading'].str.contains('margin').sum())} of {len(eq)}",
-    "chance of H3 overlap of 3 or more": f"{p3:.3f}",
+    "comparisons shown equivalent within 0.01 stars": f"{int(eq['equivalent within 0.01'].sum())} of {len(eq)}",
+    "of which also significantly better": int(eq['reading'].eq('equivalent, and significantly better').sum()),
+    "inconclusive comparisons": int(eq['reading'].eq('inconclusive').sum()),
 })
 summary.to_frame("value")"""),
     FOUND["e_summary"],

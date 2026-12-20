@@ -56,13 +56,13 @@ F = {
                  "against 0.1808 (gain 0.0066, p < 0.001), the average of both 0.1725 (R squared 0.53). Averaging the main "
                  "models gains 0.0009 (p = 0.015), 500 unlimited trees 0.0004 (p = 0.055), extra sentiment measures nothing "
                  "significant. These are extensions, and the H1 to H3 verdicts rest on notebook 05. Notebook 07d adds that a listing's current rating is the best forecast of its rating a year later, so the main results describe estimation rather than forecasting."),
-"c09_business": f("The tool works well as an early warning. The tenth of listings with the lowest predictions contains 61% weak "
-                  "listings, against 13% overall, and holds almost half (47%) of all listings rated below 4.5. The driver "
+"c09_business": f("The tool separates weak listings well, which helps when tracking ratings. The tenth of listings with the lowest predictions contains 61% weak "
+                  "listings, against 13% overall, and holds almost half (47%) of all listings rated below 4.5. The predictor "
                   "table shows large gaps. Only 2% of superhost listings are below 4.5 against 21% for other hosts, and 30% of "
                   "listings from hosts with over 100 listings are below 4.5 against 5% for single listing hosts.",
                   "Flagging every listing predicted below 4.6 flags 15.7% of listings with precision 0.51 and recall 0.61. A "
                   "cut of 4.5 gives precision 0.66 and recall 0.40, and 4.7 gives precision 0.34 and recall 0.84, so the cut "
-                  "can be set by how much checking capacity a manager has. Driver gaps are associations in the modelling "
+                  "can be set by how much checking capacity a manager has. Predictor gaps are associations in the modelling "
                   "sample, not effects of changing a detail."),
 "business_breakdown": """## Business breakdown
 
@@ -73,7 +73,7 @@ together about half. Five signals lead in both 2025 and 2026, namely how guests 
 size of the host's portfolio, how often guests were unhappy, and the number of amenities.
 
 ### For hosts and property managers
-* **Use the tool as an early warning, not a score promise.** Its typical error is about a tenth of a star. Flagging every
+* **Use the tool to monitor and explain, not as a forecast or a score promise.** Its typical error is about a tenth of a star. Flagging every
 listing predicted below 4.6 flags about one listing in six. Half of those are truly below 4.5, and 61% of all weak listings
 are caught. Checking the tenth of listings with the lowest predictions first finds almost half of all problems.
 * **Fix cleanliness first.** A third of listings have at least one English review mentioning dirt or smells. Their median
@@ -89,10 +89,10 @@ listings have 4.63 and 30% below 4.5.
 for others, but the badge partly depends on past ratings, so it shows what good performance looks like.
 
 ### For platforms, agencies and investors
-* Review text holds warnings that the star rating hides. Tracking complaint themes can flag a listing before its rating falls.
-* The same drivers led in both years and ratings did not change between them, so a screening rule built now should stay
+* Review text holds warnings that the star rating hides. Tracking complaint themes shows what guests dislike even where the average rating hides it.
+* The same predictors led in both years and ratings did not change between them, so a screening rule built now should stay
 valid for at least a year.
-* Price ranks only seventh among the drivers, so how a listing is run matters more for its ratings than what it charges.
+* Price ranks only seventh among the predictors, so how a listing is run matters more for its ratings than what it charges.
 
 ### For the Malta Tourism Authority
 * Weak ratings are concentrated in large commercial portfolios and in the busy harbour localities, while Gozo rates highest
@@ -145,7 +145,7 @@ raise a rating.
             "is bunched near the top just like the rating, which is why rank based tests are used next."),
 "rows": f("Starting from 25,826 listing rows, 22,171 have a rating and 15,820 also have at least three English reviews, from "
           "10,042 different listings. 9,669 rows have ten or more English reviews and form the recheck sample.",
-          "Table 3.1 of the Design chapter. 2026 gives slightly more rows (8,404) than 2025 (7,416). Step 3 checks whether the "
+          "Table 3 of the Design chapter. 2026 gives slightly more rows (8,404) than 2025 (7,416). Step 3 checks whether the "
           "dropped rows differ from those kept."),
 "encode": f("The four yes or no details hold only 0 and 1, so they are ready as they are. The three category details are turned "
             "into yes or no columns by the pipeline in Step 15.",

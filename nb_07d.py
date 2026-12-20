@@ -1,4 +1,4 @@
-"""Cells for notebook 07d (temporal evaluation), added after the proposal feedback."""
+"""Cells for notebook 07d (temporal evaluation)."""
 from nb_common import md, code, SETUP, FOUND
 
 CELLS = [
@@ -25,7 +25,7 @@ CELLS = [
 9. Chart the results
 10. Summary for the report
 
-**Link to the study.** Answers the tutor's request to separate estimation from prediction (Design chapter, evaluation design). It is a secondary analysis that tests how far the core results (H1 to H3) carry forward in time."""),
+**Link to the study.** Separates estimation from prediction (Design chapter, evaluation design). It is a secondary analysis that tests how far the core results (H1 to H3) carry forward in time."""),
     md("""## Step 1. Load the tools
 
 **In simple words.** Opens the shared code and settings used by every notebook.

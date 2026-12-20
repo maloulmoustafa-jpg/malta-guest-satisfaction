@@ -1,4 +1,4 @@
-"""Shared helpers for the notebooks added after the proposal feedback (03b, 07d, 07e)."""
+"""Shared helpers for notebooks 03b, 07d, 07e and 07f."""
 import nbformat as nbf
 
 SETUP = """import sys, warnings
@@ -24,7 +24,7 @@ def code(t):
 
 
 try:
-    from nb_feedback_findings import FINDINGS
+    from nb_extra_findings import FINDINGS
 except ImportError:
     FINDINGS = {}
 

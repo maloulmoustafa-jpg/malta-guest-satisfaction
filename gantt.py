@@ -2,7 +2,7 @@
 import pandas as pd, matplotlib.pyplot as plt, matplotlib.dates as mdates
 from datetime import date
 D = lambda s: pd.Timestamp(s)
-TODAY = D("2026-12-05")
+TODAY = D("2026-12-18")
 # id, task, phase, planned start, planned end, actual start, actual end, depends on
 rows = [
  ("P1", "Proposal, introduction and literature review", "Done", "2026-09-21", "2026-11-02", "2026-09-21", "2026-11-01", ""),
@@ -14,14 +14,14 @@ rows = [
  ("F1", "Proposal feedback, temporal and sample checks", "Feedback", "2026-11-28", "2026-11-30", "2026-11-28", "2026-11-28", "P5"),
  ("F2", "Draft feedback, fallback model, report revision", "Feedback", "2026-12-01", "2026-12-03", "2026-12-01", "2026-12-03", "F1"),
  ("F3", "Label 200 reviews by hand (VADER check)", "Feedback", "2026-12-04", "2026-12-05", "2026-12-04", "2026-12-05", "P3"),
- ("F4", "Rerun code and 15 tests on own laptop", "Feedback", "2026-12-05", "2026-12-05", None, None, "F2"),
- ("F5", "Read and check all chapters", "Feedback", "2026-12-05", "2026-12-06", None, None, "F2"),
+ ("F4", "Rerun code and 15 tests on own laptop", "Feedback", "2026-12-05", "2026-12-05", "2026-12-05", "2026-12-05", "F2"),
+ ("F5", "Read and check all chapters", "Feedback", "2026-12-05", "2026-12-06", "2026-12-06", "2026-12-06", "F2"),
  ("F6", "Run notebook 03b, add VADER results", "Feedback", "2026-12-06", "2026-12-08", "2026-12-05", "2026-12-05", "F3"),
- ("F7", "Tutor back, confirm open questions", "Feedback", "2026-12-09", "2026-12-09", None, None, "F5,F6"),
- ("F8", "Apply answers, code freeze and package", "Feedback", "2026-12-10", "2026-12-12", None, None, "F4,F7"),
- ("F9", "Final proofread and submit draft", "Feedback", "2026-12-12", "2026-12-13", None, None, "F8"),
+ ("F7", "Tutor back, confirm open questions", "Feedback", "2026-12-09", "2026-12-09", "2026-12-09", "2026-12-09", "F5,F6"),
+ ("F8", "Search counts, GitHub release, code freeze", "Feedback", "2026-12-10", "2026-12-12", "2026-12-05", "2026-12-06", "F4,F7"),
+ ("F9", "Final proofread and submit draft", "Feedback", "2026-12-12", "2026-12-13", "2026-12-12", "2026-12-13", "F8"),
  ("B1", "Buffer before draft deadline", "Buffer", "2026-12-13", "2026-12-14", None, None, "F9"),
- ("G1", "Act on draft feedback", "Final", "2027-01-04", "2027-01-07", None, None, "B1"),
+ ("G1", "Act on draft feedback", "Final", "2027-01-04", "2027-01-07", "2026-12-18", "2026-12-18", "B1"),
  ("G2", "Proofread, final checks, package code", "Final", "2027-01-07", "2027-01-09", None, None, "G1"),
  ("B2", "Buffer before final deadline", "Buffer", "2027-01-09", "2027-01-11", None, None, "G2"),
 ]
@@ -70,7 +70,7 @@ ax.axvspan(D("2026-12-18"), D("2027-01-04"), color=GREY, alpha=0.18, lw=0)
 ax.text(D("2026-12-26"), 9.0, "university\nclosed\n18 Dec to\n4 Jan", ha="center", va="center", fontsize=8, color=INK)
 ax.axvspan(D("2026-12-03"), D("2026-12-09"), ymin=0, ymax=0.02, color=ORANGE, alpha=0)
 ax.axvline(TODAY, color=ORANGE, lw=1.2)
-ax.text(TODAY - pd.Timedelta(days=1.5), n + 0.75, "today 5 Dec", ha="right", va="bottom", fontsize=8.5, color=INK)
+ax.text(TODAY + pd.Timedelta(days=1.2), n - 1.9, "today 18 Dec,\ndraft feedback", ha="left", va="bottom", fontsize=8.5, color=INK)
 ax.set_yticks([y[i] for i in df.id], [f"{i}  {t}" for i, t in zip(df.id, df.task)], fontsize=8.5)
 ax.set_ylim(-0.8, n + 1.4)
 ax.xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=mdates.MO, interval=1))

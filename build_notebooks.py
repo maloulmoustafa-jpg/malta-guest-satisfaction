@@ -134,7 +134,7 @@ style.save(fig, config.FIGURES / "vader_distribution.png")"""),
 
 BOOKS["04_feature_sets"] = [
     md("""# 04 Feature sets and modelling table
-Joins attributes and sentiment, applies the sample rules and records every row count (Design chapter, Table 3.1)."""),
+Joins attributes and sentiment, applies the sample rules and records every row count (Design chapter, Table 3)."""),
     code(SETUP),
     code("""clean = pd.read_parquet(config.PROCESSED / "listings_clean.parquet")
 sent = pd.read_parquet(config.PROCESSED / "listing_sentiment.parquet")
@@ -368,10 +368,10 @@ for (fs, m), label in [(("combined", "random_forest"), "Combined Random Forest")
         mean = pd.DataFrame(per_fold).mean()
         rows.append({"model": label, "flag when predicted below": cut, "share flagged": (p.pred < cut).mean(),
                      **{k: mean[k] for k in ["accuracy", "precision", "recall", "f1", "roc_auc"]}})
-warning = pd.DataFrame(rows).set_index(["model", "flag when predicted below"])
-warning.to_csv(config.TABLES / "early_warning_metrics.csv")
+flags = pd.DataFrame(rows).set_index(["model", "flag when predicted below"])
+flags.to_csv(config.TABLES / "flag_metrics.csv")
 print("Weak listing = actual rating below 4.5 (13.1% of rows). Averages over the 15 test folds.")
-warning.round(3)"""),
+flags.round(3)"""),
     code("""cls_folds = [f for f in folds if f["repeat"] == 0]
 cls_preds, rows = {}, []
 for fs, m in CONFIGS:
